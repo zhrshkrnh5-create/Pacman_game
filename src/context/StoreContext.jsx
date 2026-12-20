@@ -79,7 +79,7 @@ export function StoreProvider({ children }) {
         ]
       })
       if (!silent) {
-        pushToast(`${product.name} added to your bag`)
+        pushToast(`${product.name} به سبد خرید اضافه شد`)
         setCartOpen(true)
       }
     },
@@ -111,7 +111,7 @@ export function StoreProvider({ children }) {
           : [...prev, product.id],
       )
       pushToast(
-        exists ? `${product.name} removed from wishlist` : `${product.name} saved to your wishlist`,
+        exists ? `${product.name} از علاقه‌مندی‌ها حذف شد` : `${product.name} به علاقه‌مندی‌ها اضافه شد`,
         exists ? 'info' : 'success',
       )
     },

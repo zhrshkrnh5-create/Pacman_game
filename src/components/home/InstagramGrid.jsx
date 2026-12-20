@@ -11,9 +11,9 @@ export default function InstagramGrid() {
         <SectionHeading
           id="instagram"
           align="center"
-          eyebrow="@terraandthread"
-          title="A Little Inspiration for Your Kitchen"
-          description="Styling ideas, slow mornings and the textures we love — follow along for a little everyday warmth."
+          eyebrow={<span dir="ltr">@terraandthread</span>}
+          title="کمی الهام برای آشپزخانه شما"
+          description="ایده‌های چیدمان، صبح‌های آرام و بافت‌هایی که دوست داریم — ما را همراهی کنید تا کمی گرمای هر روزه را به اشتراک بگذاریم."
         />
 
         <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3">
@@ -23,7 +23,7 @@ export default function InstagramGrid() {
                 href={brand.instagramUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`View on Instagram: ${post.caption}`}
+                aria-label={`مشاهده در اینستاگرام: ${post.caption}`}
                 className="zoom-frame group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-ivory ring-1 ring-beige/50"
               >
                 <img
@@ -51,7 +51,7 @@ export default function InstagramGrid() {
             size="lg"
           >
             <Instagram size={15} strokeWidth={1.7} />
-            Follow Our Journey
+            همراه ما باشید
           </Button>
         </div>
       </div>

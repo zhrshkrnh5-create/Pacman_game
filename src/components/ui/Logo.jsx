@@ -10,7 +10,7 @@ export default function Logo({ variant = 'dark', compact = false, className = ''
   const sub = variant === 'light' ? 'text-ivory/65' : 'text-brown/70'
 
   return (
-    <Link to={to} aria-label="TERRA & THREAD — home" className={`group inline-flex items-center gap-3 ${className}`}>
+    <Link to={to} aria-label="TERRA & THREAD — صفحه اصلی" className={`group inline-flex items-center gap-3 ${className}`}>
       <span
         className={`grid h-9 w-9 shrink-0 place-items-center rounded-[11px] border transition-colors duration-300 ${
           variant === 'light'
@@ -25,8 +25,10 @@ export default function Logo({ variant = 'dark', compact = false, className = ''
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className={`font-display text-[17px] font-medium tracking-[0.13em] ${ink}`}>TERRA &amp; THREAD</span>
-          <span className={`mt-1 text-[8.5px] font-medium uppercase tracking-[0.34em] ${sub}`}>Kitchen Textiles</span>
+          <span dir="ltr" className={`latin font-display text-[17px] font-medium ${ink}`}>
+            TERRA &amp; THREAD
+          </span>
+          <span className={`mt-1.5 text-[10px] font-medium ${sub}`}>منسوجات آشپزخانه</span>
         </span>
       )}
     </Link>

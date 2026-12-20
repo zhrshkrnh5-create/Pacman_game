@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ShoppingBag, Trash2, X } from 'lucide-react'
 import { useStore } from '../../context/StoreContext.jsx'
 import { brand } from '../../data/content.js'
-import { formatPrice } from '../../lib/format.js'
+import { formatNumber, formatPrice } from '../../lib/format.js'
 import Button from '../ui/Button.jsx'
 import QuantityStepper from '../ui/QuantityStepper.jsx'
 
@@ -28,26 +28,26 @@ export default function CartDrawer() {
   const close = () => setCartOpen(false)
 
   return (
-    <div className="fixed inset-0 z-[75]" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div className="fixed inset-0 z-[75]" role="dialog" aria-modal="true" aria-label="سبد خرید">
       <button
         type="button"
         className="absolute inset-0 animate-fade-in bg-charcoal/40 backdrop-blur-sm"
         onClick={close}
-        aria-label="Close bag"
+        aria-label="بستن سبد خرید"
       />
-      <aside className="absolute inset-y-0 right-0 flex w-full max-w-[440px] animate-slide-in flex-col bg-ivory shadow-float">
+      <aside className="absolute inset-y-0 end-0 flex w-full max-w-[440px] animate-slide-in-end flex-col bg-ivory shadow-float">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-beige/70 px-6 py-5">
           <div>
-            <h2 className="font-display text-[24px] leading-none text-charcoal">Your Bag</h2>
-            <p className="mt-1.5 text-[12px] uppercase tracking-[0.14em] text-brown/60">
-              {cartCount} {cartCount === 1 ? 'piece' : 'pieces'}
+            <h2 className="font-display text-[24px] leading-tight text-charcoal">سبد خرید شما</h2>
+            <p className="mt-1.5 text-[12px] text-brown/60">
+              {formatNumber(cartCount)} محصول
             </p>
           </div>
           <button
             type="button"
             onClick={close}
-            aria-label="Close bag"
+            aria-label="بستن سبد خرید"
             className="grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-cream"
           >
             <X size={20} strokeWidth={1.6} />
@@ -59,12 +59,13 @@ export default function CartDrawer() {
             <span className="grid h-20 w-20 place-items-center rounded-full bg-cream text-terracotta">
               <ShoppingBag size={30} strokeWidth={1.3} />
             </span>
-            <h3 className="mt-6 font-display text-[24px] text-charcoal">Your bag is empty</h3>
+            <h3 className="mt-6 font-display text-[24px] text-charcoal">سبد خرید شما خالی است</h3>
             <p className="mt-2 max-w-[260px] text-[14px] leading-relaxed text-brown/70">
-              Discover our softest waffles and everyday cotton pieces, woven for slower, warmer moments.
+              نرم‌ترین حوله‌های وافل و محصولات نخی روزمره ما را کشف کنید؛ بافته‌شده برای لحظه‌های
+              آرام‌تر و گرم‌تر.
             </p>
             <Button as={Link} to="/shop" onClick={close} className="mt-7">
-              Explore the collection
+              مشاهده مجموعه
             </Button>
           </div>
         ) : (
@@ -73,12 +74,12 @@ export default function CartDrawer() {
             <div className="border-b border-beige/70 bg-cream/60 px-6 py-4">
               {remaining > 0 ? (
                 <p className="text-[13px] text-brown">
-                  You are <span className="font-semibold text-charcoal">{formatPrice(remaining)}</span> away from
-                  complimentary shipping
+                  تا ارسال رایگان <span className="font-semibold text-charcoal">{formatPrice(remaining)}</span>{' '}
+                  باقی مانده است
                 </p>
               ) : (
                 <p className="text-[13px] font-medium text-terracotta">
-                  Complimentary shipping unlocked — enjoy!
+                  ارسال رایگان فعال شد — نوش جان!
                 </p>
               )}
               <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-beige/70">
@@ -105,14 +106,14 @@ export default function CartDrawer() {
                       <Link
                         to={`/product/${item.slug}`}
                         onClick={close}
-                        className="font-display text-[16px] leading-snug text-charcoal transition-colors hover:text-terracotta"
+                        className="font-display text-[16px] font-medium leading-snug text-charcoal transition-colors hover:text-terracotta"
                       >
                         {item.name}
                       </Link>
                       <button
                         type="button"
                         onClick={() => removeFromCart(item.key)}
-                        aria-label={`Remove ${item.name} from bag`}
+                        aria-label={`حذف ${item.name} از سبد خرید`}
                         className="shrink-0 rounded-full p-1.5 text-brown/50 transition hover:bg-cream hover:text-terracotta"
                       >
                         <Trash2 size={15} strokeWidth={1.6} />
@@ -125,14 +126,14 @@ export default function CartDrawer() {
                       />
                       {item.color.name}
                     </p>
-                    <div className="mt-auto flex items-center justify-between pt-2">
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                       <QuantityStepper
                         size="sm"
                         value={item.qty}
                         onChange={(qty) => updateQty(item.key, qty)}
-                        label={`Quantity for ${item.name}`}
+                        label={`تعداد ${item.name}`}
                       />
-                      <span className="text-[15px] font-medium text-charcoal">
+                      <span className="whitespace-nowrap text-[14px] font-medium text-charcoal">
                         {formatPrice(item.price * item.qty)}
                       </span>
                     </div>
@@ -144,22 +145,22 @@ export default function CartDrawer() {
             {/* Footer */}
             <div className="border-t border-beige/70 bg-ivory px-6 pb-6 pt-5">
               <div className="flex items-center justify-between text-[15px]">
-                <span className="text-brown">Subtotal</span>
+                <span className="text-brown">جمع سبد خرید</span>
                 <span className="font-medium text-charcoal">{formatPrice(subtotal)}</span>
               </div>
               <p className="mt-1 text-[12px] text-brown/60">
-                Shipping and taxes calculated at checkout.
+                هزینه ارسال و مالیات در مرحله پرداخت محاسبه می‌شود.
               </p>
               <Button as={Link} to="/checkout" onClick={close} size="lg" className="mt-4 w-full">
-                Proceed to Checkout
-                <ArrowRight size={15} />
+                ادامه فرآیند خرید
+                <ArrowRight size={15} className="rtl:rotate-180" />
               </Button>
               <button
                 type="button"
                 onClick={close}
-                className="mt-3 w-full rounded-pill py-2.5 text-center text-[12px] font-medium uppercase tracking-[0.14em] text-brown transition hover:text-terracotta"
+                className="mt-3 w-full rounded-pill py-2.5 text-center text-[12px] font-medium text-brown transition hover:text-terracotta"
               >
-                Continue Shopping
+                ادامه خرید
               </button>
             </div>
           </>

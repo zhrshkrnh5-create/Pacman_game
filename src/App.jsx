@@ -28,9 +28,9 @@ export default function App() {
           element={
             <Shop
               lockedCategory="kitchen-accessories"
-              eyebrow="Kitchen Essentials"
-              title="The little things that complete the kitchen"
-              description="Quilted mitts, linen bread bags, pot holders and hand-carved olive wood — the finishing touches that make everyday cooking feel considered."
+              eyebrow="لوازم تکمیلی آشپزخانه"
+              title="جزئیات کوچکی که آشپزخانه را کامل می‌کنند"
+              description="دستکش‌های لایه‌دوزی، کیسه‌های نان کتان، دستگیره‌های قابلمه و چوب زیتون تراش‌دستی — همان لمس‌های نهایی که آشپزی هر روز را اندیشیده‌شده می‌کند."
             />
           }
         />

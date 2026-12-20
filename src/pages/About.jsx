@@ -6,19 +6,19 @@ import Reveal from '../components/ui/Reveal.jsx'
 
 const pillars = [
   {
-    label: '01 — Brand philosophy',
-    title: 'Slower, warmer living',
-    text: 'A kitchen towel is one of the most-used things in your home. We think it should feel wonderful in the hand, look beautiful on the rail, and quietly do its job for years. That belief guides every weave, colour and finish we choose.',
+    label: '۰۱ — فلسفه برند',
+    title: 'زندگی آرام‌تر و گرم‌تر',
+    text: 'حوله آشپزخانه یکی از پرکاربردترین وسایل خانه شماست. به نظر ما باید در دست عالی باشد، روی میله زیبا دیده شود و سال‌ها بی‌سروصدا کارش را انجام دهد. این باور راهنمای انتخاب هر بافت، رنگ و پرداخت ماست.',
   },
   {
-    label: '02 — Material selection',
-    title: 'Honest, natural fibres',
-    text: 'We work with long-staple cotton, European flax and hand-carved olive wood — materials that age gracefully and feel better with every use. Nothing synthetic, nothing fussy.',
+    label: '۰۲ — انتخاب مواد',
+    title: 'الیاف طبیعی و صادقانه',
+    text: 'ما با پنبه الیاف‌بلند، کتان اروپایی و چوب زیتون تراش‌دستی کار می‌کنیم — موادی که با گذر زمان زیبا می‌شوند و با هر استفاده بهتر حس می‌شوند. نه مصنوعی، نه پرزحمت.',
   },
   {
-    label: '03 — Product quality',
-    title: 'Woven in small batches',
-    text: 'Our textiles are woven by family-run mills in northern Portugal. Each piece is pre-washed, checked by hand and finished with details — a knotted fringe, a woven label — that reward a closer look.',
+    label: '۰۳ — کیفیت محصول',
+    title: 'بافته‌شده در دسته‌های کوچک',
+    text: 'منسوجات ما توسط کارگاه‌های خانوادگی در شمال پرتغال بافته می‌شوند. هر قطعه پیش‌شسته، دست‌به‌دست بررسی و با جزئیاتی — ریش گره‌خورده، برچسب بافته‌شده — تکمیل می‌شود که نگاه دقیق‌تر را پاداش می‌دهد.',
   },
 ]
 
@@ -31,28 +31,28 @@ export default function About() {
           <div>
             <p className="eyebrow mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-terracotta/60" />
-              About Us
+              درباره ما
             </p>
-            <h1 className="display text-balance text-[40px] uppercase sm:text-[52px] lg:text-[60px]">
-              More than just{' '}
-              <em className="font-light normal-case italic text-terracotta">kitchen textiles.</em>
+            <h1 className="display text-balance text-[34px] sm:text-[44px] lg:text-[52px]">
+              بیشتر از فقط{' '}
+              <em className="font-bold not-italic text-terracotta">منسوجات آشپزخانه.</em>
             </h1>
             <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-brown/85">
-              We believe that the smallest details make a house feel like home. Our kitchen textiles are
-              thoughtfully selected to bring warmth, functionality, and timeless beauty into everyday spaces.
+              باور داریم کوچک‌ترین جزئیات هستند که یک خانه را شبیه خانه می‌کنند. منسوجات آشپزخانه ما
+              با دقت انتخاب شده‌اند تا گرما، کارایی و زیبایی ماندگار را به فضاهای هر روزه بیاورند.
             </p>
             <div className="mt-8 flex flex-wrap gap-8">
               <div>
-                <p className="font-display text-[34px] leading-none text-charcoal">2,400+</p>
-                <p className="mt-1.5 text-[12px] uppercase tracking-[0.14em] text-brown/65">Happy kitchens</p>
+                <p className="font-display text-[30px] font-semibold leading-tight text-charcoal">۲٬۴۰۰+</p>
+                <p className="mt-1.5 text-[12px] text-brown/65">آشپزخانه خوشحال</p>
               </div>
               <div>
-                <p className="font-display text-[34px] leading-none text-charcoal">100%</p>
-                <p className="mt-1.5 text-[12px] uppercase tracking-[0.14em] text-brown/65">Natural fibres</p>
+                <p className="font-display text-[30px] font-semibold leading-tight text-charcoal">۱۰۰٪</p>
+                <p className="mt-1.5 text-[12px] text-brown/65">الیاف طبیعی</p>
               </div>
               <div>
-                <p className="font-display text-[34px] leading-none text-charcoal">4.8★</p>
-                <p className="mt-1.5 text-[12px] uppercase tracking-[0.14em] text-brown/65">Average rating</p>
+                <p className="font-display text-[30px] font-semibold leading-tight text-charcoal">۴٫۸★</p>
+                <p className="mt-1.5 text-[12px] text-brown/65">میانگین امتیاز</p>
               </div>
             </div>
           </div>
@@ -60,12 +60,16 @@ export default function About() {
             <div className="zoom-frame overflow-hidden rounded-[30px] shadow-soft ring-1 ring-beige/60">
               <img
                 src="/images/cat-striped.jpg"
-                alt="Cream and rust striped tea towels hanging in a sunlit kitchen"
+                alt="حوله‌های چای‌خوری راه‌راه کرم و زنگاری آویخته در آشپزخانه‌ای آفتابی"
                 className="aspect-[4/4.6] w-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -left-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream shadow-float sm:block lg:w-48">
-              <img src="/images/hero-detail-waffle.jpg" alt="Macro of terracotta waffle weave" className="aspect-square w-full object-cover" />
+            <div className="absolute -bottom-6 -right-4 hidden w-40 overflow-hidden rounded-2xl border-4 border-cream shadow-float sm:block lg:w-48">
+              <img
+                src="/images/hero-detail-waffle.jpg"
+                alt="نمای نزدیک از بافت وافل تراکوتا"
+                className="aspect-square w-full object-cover"
+              />
             </div>
           </Reveal>
         </div>
@@ -75,9 +79,9 @@ export default function About() {
       <section className="py-16 lg:py-24">
         <div className="shell">
           <div className="mx-auto mb-12 max-w-xl text-center">
-            <p className="eyebrow mb-3">What guides us</p>
-            <h2 className="display text-balance text-[32px] sm:text-[40px]">
-              A quiet obsession with the everyday
+            <p className="eyebrow mb-3">چه چیزی راهنمای ماست</p>
+            <h2 className="display text-balance text-[28px] sm:text-[36px]">
+              وسواسی آرام نسبت به چیزهای هر روزه
             </h2>
           </div>
           <div className="space-y-12 lg:space-y-16">
@@ -98,7 +102,7 @@ export default function About() {
                   </div>
                   <div className="max-w-lg">
                     <p className="eyebrow mb-3">{pillar.label}</p>
-                    <h3 className="display text-[30px] sm:text-[36px]">{pillar.title}</h3>
+                    <h3 className="display text-[26px] sm:text-[32px]">{pillar.title}</h3>
                     <p className="mt-4 text-[15.5px] leading-relaxed text-brown/85">{pillar.text}</p>
                   </div>
                 </div>
@@ -114,13 +118,13 @@ export default function About() {
       <section className="py-16 lg:py-20">
         <div className="shell">
           <div className="flex flex-col items-center gap-6 rounded-[30px] border border-beige/70 bg-ivory px-6 py-12 text-center lg:py-16">
-            <p className="eyebrow">Bring a little warmth home</p>
-            <h2 className="display max-w-xl text-balance text-[32px] sm:text-[40px]">
-              Find the piece your kitchen has been waiting for
+            <p className="eyebrow">کمی گرما به خانه بیاورید</p>
+            <h2 className="display max-w-xl text-balance text-[28px] sm:text-[36px]">
+              قطعه‌ای را پیدا کنید که آشپزخانه‌تان منتظرش بوده
             </h2>
             <Button as={Link} to="/shop" size="lg">
-              Explore the Collection
-              <ArrowRight size={15} />
+              مشاهده مجموعه
+              <ArrowRight size={15} className="rtl:rotate-180" />
             </Button>
           </div>
         </div>

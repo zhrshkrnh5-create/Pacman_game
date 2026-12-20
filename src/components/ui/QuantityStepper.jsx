@@ -1,6 +1,7 @@
 import { Minus, Plus } from 'lucide-react'
+import { toPersianDigits } from '../../lib/format.js'
 
-export default function QuantityStepper({ value, onChange, min = 1, max = 99, size = 'md', label = 'Quantity' }) {
+export default function QuantityStepper({ value, onChange, min = 1, max = 99, size = 'md', label = 'تعداد' }) {
   const btn =
     size === 'sm'
       ? 'h-7 w-7'
@@ -18,19 +19,19 @@ export default function QuantityStepper({ value, onChange, min = 1, max = 99, si
         className={`grid ${btn} place-items-center rounded-full text-brown transition hover:text-terracotta disabled:opacity-35`}
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
-        aria-label="Decrease quantity"
+        aria-label="کاهش تعداد"
       >
         <Minus size={size === 'sm' ? 12 : 14} />
       </button>
       <span className={`min-w-8 text-center text-[13px] font-medium tabular-nums ${size === 'sm' ? 'min-w-6' : ''}`}>
-        {value}
+        {toPersianDigits(value)}
       </span>
       <button
         type="button"
         className={`grid ${btn} place-items-center rounded-full text-brown transition hover:text-terracotta disabled:opacity-35`}
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
-        aria-label="Increase quantity"
+        aria-label="افزایش تعداد"
       >
         <Plus size={size === 'sm' ? 12 : 14} />
       </button>

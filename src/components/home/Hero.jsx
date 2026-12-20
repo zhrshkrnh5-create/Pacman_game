@@ -25,50 +25,47 @@ export default function Hero() {
       {/* Soft background wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 h-[560px] w-[560px] rounded-full bg-beige/35 blur-3xl"
+        className="pointer-events-none absolute -left-40 top-0 h-[560px] w-[560px] rounded-full bg-beige/35 blur-3xl"
       />
       <div className="shell relative grid items-center gap-12 py-10 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:py-16">
-        {/* Left: editorial copy */}
+        {/* Start: editorial copy */}
         <div className="max-w-xl">
           <p className="eyebrow flex items-center gap-3 animate-fade-up">
             <span className="h-px w-8 bg-terracotta" />
-            Made for slower, warmer moments
+            ساخته‌شده برای لحظه‌های آرام‌تر و گرم‌تر
           </p>
 
-          <h1 className="display mt-6 animate-fade-up text-[46px] uppercase sm:text-[60px] lg:text-[68px] xl:text-[76px] [animation-delay:80ms]">
-            The art of
+          <h1 className="display mt-6 animate-fade-up text-[40px] sm:text-[52px] lg:text-[58px] xl:text-[64px] [animation-delay:80ms]">
+            زیبایی در جزئیات
             <br />
-            a beautiful
-            <br />
-            <em className="font-light normal-case italic text-terracotta">Kitchen.</em>
+            <em className="font-bold not-italic text-terracotta">آشپزخانه</em>
           </h1>
 
           <p className="mt-6 max-w-md animate-fade-up text-[16px] leading-relaxed text-brown/85 [animation-delay:160ms] sm:text-[17px]">
-            Thoughtfully crafted kitchen textiles that bring warmth, beauty, and everyday comfort to your
-            home.
+            حوله‌ها و منسوجات آشپزخانه با طراحی زیبا، کیفیت ماندگار و حس گرم خانه.
           </p>
 
           <div className="mt-8 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:240ms]">
             <Button as={Link} to="/shop" size="lg">
-              Explore Collection
-              <ArrowRight size={15} />
+              مشاهده محصولات
+              <ArrowRight size={15} className="rtl:rotate-180" />
             </Button>
             <Button as={Link} to="/about" variant="secondary" size="lg">
-              Discover Our Story
+              داستان برند ما
             </Button>
           </div>
 
           <div className="mt-9 flex animate-fade-up items-center gap-3 [animation-delay:320ms]">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-ivory text-terracotta ring-1 ring-beige">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ivory text-terracotta ring-1 ring-beige">
               <Sparkles size={14} strokeWidth={1.7} />
             </span>
-            <p className="text-[13px] tracking-wide text-brown/80">
-              Made for everyday moments. Designed to last.
+            <p className="text-[13px] leading-relaxed text-brown/80">
+              برای لحظه‌های هر روز ساخته شده. برای ماندگاری طراحی شده.
             </p>
           </div>
         </div>
 
-        {/* Right: lifestyle composition */}
+        {/* End: lifestyle composition */}
         <div
           className="relative mx-auto w-full max-w-[560px] lg:max-w-none"
           onMouseMove={handleMove}
@@ -81,7 +78,7 @@ export default function Hero() {
           >
             <img
               src="/images/hero-main.jpg"
-              alt="Terracotta waffle and striped kitchen towels hanging on a wooden rail in a sunlit kitchen"
+              alt="حوله‌های آشپزخانه وافل و راه‌راه تراکوتایی آویخته روی میله چوبی در آشپزخانه‌ای آفتابی"
               className="aspect-[4/5] w-full object-cover sm:aspect-[5/5.4]"
               fetchpriority="high"
             />
@@ -91,17 +88,17 @@ export default function Hero() {
             />
 
             {/* Trust chip */}
-            <div className="absolute bottom-5 left-5 flex items-center gap-2.5 rounded-pill bg-ivory/90 px-4 py-2.5 shadow-soft backdrop-blur-md">
-              <ShieldCheck size={16} strokeWidth={1.7} className="text-terracotta" />
-              <span className="text-[12px] font-medium tracking-wide text-charcoal">
-                Pre-washed · 100% natural cotton
+            <div className="absolute bottom-5 right-5 flex items-center gap-2.5 rounded-pill bg-ivory/90 px-4 py-2.5 shadow-soft backdrop-blur-md">
+              <ShieldCheck size={16} strokeWidth={1.7} className="shrink-0 text-terracotta" />
+              <span className="whitespace-nowrap text-[12px] font-medium text-charcoal">
+                پیش‌شسته · ۱۰۰٪ پنبه طبیعی
               </span>
             </div>
           </div>
 
           {/* Floating card: New arrivals */}
           <div
-            className="absolute -right-2 top-6 z-10 hidden w-[228px] animate-fade-up rounded-2xl border border-ivory/70 bg-ivory/85 p-3 shadow-float backdrop-blur-md sm:block lg:-right-6 lg:top-10 [animation-delay:380ms]"
+            className="absolute -left-2 top-6 z-10 hidden w-[228px] animate-fade-up rounded-2xl border border-ivory/70 bg-ivory/85 p-3 shadow-float backdrop-blur-md sm:block lg:-left-6 lg:top-10 [animation-delay:380ms]"
             style={float(-18, -12)}
           >
             <div className="flex items-center gap-3">
@@ -111,26 +108,24 @@ export default function Hero() {
                 className="h-14 w-14 shrink-0 rounded-xl object-cover"
               />
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-terracotta">
-                  New Arrivals
-                </p>
-                <p className="mt-1 font-display text-[14px] leading-snug text-charcoal">
-                  Discover our latest kitchen collection.
+                <p className="text-[11px] font-semibold text-terracotta">تازه‌ها</p>
+                <p className="mt-1 font-display text-[14px] font-medium leading-snug text-charcoal">
+                  جدیدترین مجموعه آشپزخانه ما را کشف کنید.
                 </p>
               </div>
             </div>
             <Link
               to="/shop?sort=newest"
-              className="mt-3 flex items-center justify-between rounded-xl bg-cream px-3 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-beige/60"
+              className="mt-3 flex items-center justify-between rounded-xl bg-cream px-3 py-2 text-[12px] font-medium text-charcoal transition hover:bg-beige/60"
             >
-              Shop new in
-              <ArrowRight size={13} />
+              مشاهده محصولات جدید
+              <ArrowRight size={13} className="rtl:rotate-180" />
             </Link>
           </div>
 
           {/* Floating card: Premium quality */}
           <div
-            className="absolute -left-2 bottom-16 z-10 w-[236px] animate-fade-up rounded-2xl border border-ivory/70 bg-ivory/88 p-4 shadow-float backdrop-blur-md sm:-left-4 lg:-left-8 [animation-delay:460ms]"
+            className="absolute -right-2 bottom-20 z-10 w-[236px] animate-fade-up rounded-2xl border border-ivory/70 bg-ivory/88 p-4 shadow-float backdrop-blur-md sm:-right-4 lg:-right-8 [animation-delay:460ms]"
             style={float(16, 12)}
           >
             <div className="flex items-start gap-3">
@@ -138,11 +133,9 @@ export default function Hero() {
                 <Sparkles size={16} strokeWidth={1.7} />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-terracotta">
-                  Premium Quality
-                </p>
-                <p className="mt-1 font-display text-[14px] leading-snug text-charcoal">
-                  Soft, absorbent &amp; thoughtfully designed.
+                <p className="text-[11px] font-semibold text-terracotta">کیفیت برتر</p>
+                <p className="mt-1 font-display text-[14px] font-medium leading-snug text-charcoal">
+                  نرم، جاذب و با طراحی اندیشیده‌شده.
                 </p>
               </div>
             </div>
@@ -150,7 +143,7 @@ export default function Hero() {
 
           {/* Small detail tile */}
           <div
-            className="absolute -bottom-5 right-8 z-10 hidden h-24 w-24 overflow-hidden rounded-2xl border-4 border-cream shadow-float md:block"
+            className="absolute -bottom-5 left-8 z-10 hidden h-24 w-24 overflow-hidden rounded-2xl border-4 border-cream shadow-float md:block"
             style={float(-8, 6)}
           >
             <img src="/images/hero-detail-stripe.jpg" alt="" className="h-full w-full object-cover" />

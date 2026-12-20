@@ -1,3 +1,23 @@
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Vazirmatn-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41,
+    U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/Vazirmatn-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0100-02BA, U+02BD-02FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,6 +31,7 @@
   body {
     @apply bg-cream font-sans text-charcoal antialiased;
     font-size: 16px;
+    line-height: 1.7;
   }
 
   ::selection {
@@ -27,7 +48,7 @@
   h2,
   h3,
   h4 {
-    @apply font-display font-normal;
+    @apply font-display font-semibold;
   }
 
   [id] {
@@ -37,6 +58,33 @@
   img {
     @apply select-none;
   }
+
+  /* Persian script joins letters; letter-spacing breaks the joining, so reset it
+     for all RTL text. The Latin brand wordmark opts back in via .latin. */
+  html[dir='rtl']
+    :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      a,
+      span,
+      li,
+      button,
+      label,
+      dt,
+      dd,
+      option,
+      legend,
+      th,
+      td,
+      input,
+      textarea,
+      select
+    ) {
+    letter-spacing: normal !important;
+  }
 }
 
 @layer components {
@@ -45,11 +93,11 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-label text-brown/75;
+    @apply text-[12px] font-medium text-brown/75;
   }
 
   .display {
-    @apply font-display font-normal leading-[0.94] tracking-[-0.015em];
+    @apply font-display font-semibold leading-[1.35] tracking-normal;
   }
 
   .hairline {
@@ -62,7 +110,7 @@
   }
 
   .field-label {
-    @apply mb-2 block text-[12px] font-medium uppercase tracking-[0.12em] text-brown/80;
+    @apply mb-2 block text-[13px] font-medium text-brown/80;
   }
 
   .no-scrollbar {
@@ -76,6 +124,14 @@
 }
 
 @layer utilities {
+  .latin {
+    letter-spacing: 0.13em;
+  }
+
+  html[dir='rtl'] .latin {
+    letter-spacing: 0.13em !important;
+  }
+
   .text-balance {
     text-wrap: balance;
   }

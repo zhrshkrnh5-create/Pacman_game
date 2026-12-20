@@ -1,7 +1,7 @@
 import { Heart, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../../context/StoreContext.jsx'
-import { discountPercent, formatPrice } from '../../lib/format.js'
+import { discountPercent, formatPrice, toPersianDigits } from '../../lib/format.js'
 import Stars from '../ui/Stars.jsx'
 
 export default function ProductCard({ product, className = '' }) {
@@ -16,7 +16,7 @@ export default function ProductCard({ product, className = '' }) {
         <Link
           to={`/product/${product.slug}`}
           className="absolute inset-0 block"
-          aria-label={`View ${product.name}`}
+          aria-label={`مشاهده ${product.name}`}
         >
           <img
             src={primary}
@@ -36,20 +36,20 @@ export default function ProductCard({ product, className = '' }) {
         </Link>
 
         {/* Badges */}
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
+        <div className="pointer-events-none absolute start-3 top-3 z-10 flex flex-col items-start gap-1.5">
           {discount && (
-            <span className="rounded-pill bg-terracotta px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory">
-              −{discount}%
+            <span className="rounded-pill bg-terracotta px-2.5 py-1 text-[10px] font-semibold text-ivory">
+              {toPersianDigits(discount)}٪ تخفیف
             </span>
           )}
           {product.badge && (
-            <span className="rounded-pill bg-ivory/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal backdrop-blur">
+            <span className="rounded-pill bg-ivory/95 px-2.5 py-1 text-[10px] font-semibold text-charcoal backdrop-blur">
               {product.badge}
             </span>
           )}
           {!product.inStock && (
-            <span className="rounded-pill bg-charcoal px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory">
-              Sold out
+            <span className="rounded-pill bg-charcoal px-2.5 py-1 text-[10px] font-semibold text-ivory">
+              ناموجود
             </span>
           )}
         </div>
@@ -58,9 +58,9 @@ export default function ProductCard({ product, className = '' }) {
         <button
           type="button"
           onClick={() => toggleWishlist(product)}
-          aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          aria-label={wished ? `حذف ${product.name} از علاقه‌مندی‌ها` : `افزودن ${product.name} به علاقه‌مندی‌ها`}
           aria-pressed={wished}
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-charcoal shadow-card backdrop-blur transition-all duration-300 hover:scale-105 hover:text-terracotta"
+          className="absolute end-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-charcoal shadow-card backdrop-blur transition-all duration-300 hover:scale-105 hover:text-terracotta"
         >
           <Heart size={16} strokeWidth={1.7} className={wished ? 'fill-terracotta text-terracotta' : ''} />
         </button>
@@ -71,17 +71,17 @@ export default function ProductCard({ product, className = '' }) {
             <button
               type="button"
               onClick={() => addToCart(product, { qty: 1 })}
-              className="flex w-full items-center justify-center gap-2 rounded-pill bg-terracotta/95 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory shadow-soft backdrop-blur transition-colors hover:bg-rust"
+              className="flex w-full items-center justify-center gap-2 rounded-pill bg-terracotta/95 py-2.5 text-[12px] font-medium text-ivory shadow-soft backdrop-blur transition-colors hover:bg-rust"
             >
               <Plus size={13} strokeWidth={2} />
-              Quick Add
+              افزودن سریع
             </button>
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-4">
-        <div className="mb-2 flex items-center gap-1.5" aria-label="Available colours">
+        <div className="mb-2 flex items-center gap-1.5" aria-label="رنگ‌های موجود">
           {product.colors.slice(0, 4).map((color) => (
             <span
               key={color.name}
@@ -92,17 +92,21 @@ export default function ProductCard({ product, className = '' }) {
           ))}
         </div>
 
-        <h3 className="font-display text-[17px] leading-snug text-charcoal">
+        <h3 className="font-display text-[17px] font-medium leading-snug text-charcoal">
           <Link to={`/product/${product.slug}`} className="transition-colors hover:text-terracotta">
             {product.name}
           </Link>
         </h3>
 
         <div className="mt-1.5 flex items-center justify-between gap-3">
-          <p className="flex items-baseline gap-2">
-            <span className="text-[15px] font-medium text-charcoal">{formatPrice(product.price)}</span>
+          <p className="flex flex-wrap items-baseline gap-2">
+            <span className="whitespace-nowrap text-[14px] font-medium text-charcoal">
+              {formatPrice(product.price)}
+            </span>
             {product.compareAt && (
-              <span className="text-[13px] text-taupe line-through">{formatPrice(product.compareAt)}</span>
+              <span className="whitespace-nowrap text-[12px] text-taupe line-through">
+                {formatPrice(product.compareAt)}
+              </span>
             )}
           </p>
           <Stars rating={product.rating} size={12} />

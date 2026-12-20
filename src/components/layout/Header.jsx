@@ -4,6 +4,7 @@ import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from 'lucide-reac
 import { useStore } from '../../context/StoreContext.jsx'
 import { categories } from '../../data/products.js'
 import { mainNav } from '../../data/content.js'
+import { formatNumber } from '../../lib/format.js'
 import Logo from '../ui/Logo.jsx'
 
 export default function Header() {
@@ -27,12 +28,12 @@ export default function Header() {
     <>
       {/* Announcement bar */}
       <div className="bg-[#EFE8DE] text-charcoal">
-        <div className="shell flex h-9 items-center justify-center gap-6 text-[11px] font-medium uppercase tracking-[0.16em]">
-          <span className="hidden sm:inline text-brown/80">Woven in small batches in Portugal</span>
+        <div className="shell flex h-9 items-center justify-center gap-6 text-[11px] font-medium tracking-[0.02em]">
+          <span className="hidden text-brown/80 sm:inline">بافته‌شده در کارگاه‌های کوچک در پرتغال</span>
           <span className="hidden h-1 w-1 rounded-full bg-terracotta sm:inline-block" />
-          <span>Complimentary shipping over €75</span>
+          <span>ارسال رایگان برای سفارش‌های بالای ۷۵۰٬۰۰۰ تومان</span>
           <span className="hidden h-1 w-1 rounded-full bg-terracotta md:inline-block" />
-          <span className="hidden md:inline text-brown/80">30-day easy returns</span>
+          <span className="hidden text-brown/80 md:inline">بازگشت آسان تا ۳۰ روز</span>
         </div>
       </div>
 
@@ -42,13 +43,13 @@ export default function Header() {
         }`}
       >
         <div className="shell flex h-[72px] items-center justify-between gap-4">
-          {/* Left: logo */}
+          {/* Start: logo */}
           <div className="flex items-center gap-2 lg:flex-1">
             <button
               type="button"
               className="grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory lg:hidden"
               onClick={() => setMobileNavOpen(true)}
-              aria-label="Open menu"
+              aria-label="باز کردن منو"
             >
               <Menu size={20} strokeWidth={1.6} />
             </button>
@@ -56,7 +57,7 @@ export default function Header() {
           </div>
 
           {/* Center: navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="ناوبری اصلی" className="hidden items-center gap-1 lg:flex">
             {mainNav.map((item) =>
               item.dropdown === 'shop' ? (
                 <div
@@ -95,9 +96,9 @@ export default function Header() {
                         <div className="grid grid-cols-2 gap-1 p-2">
                           <Link
                             to="/shop"
-                            className="col-span-2 mb-1 rounded-xl px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta transition hover:bg-cream"
+                            className="col-span-2 mb-1 rounded-xl px-3 py-2 text-[12px] font-semibold text-terracotta transition hover:bg-cream"
                           >
-                            All Products
+                            همه محصولات
                           </Link>
                           {categories.map((cat) => (
                             <Link
@@ -105,9 +106,9 @@ export default function Header() {
                               to={`/shop?category=${cat.slug}`}
                               className="rounded-xl px-3 py-2.5 transition hover:bg-cream"
                             >
-                              <span className="block font-display text-[15px] text-charcoal">{cat.name}</span>
+                              <span className="block font-display text-[15px] font-medium text-charcoal">{cat.name}</span>
                               <span className="mt-0.5 block text-[12px] leading-snug text-brown/65">
-                                {cat.description.split('—')[0].split('.')[0]}
+                                {cat.description.split('،')[0].split('.')[0]}
                               </span>
                             </Link>
                           ))}
@@ -118,16 +119,14 @@ export default function Header() {
                         >
                           <img
                             src="/images/hero-detail-waffle.jpg"
-                            alt="The Everyday Collection"
+                            alt="مجموعه روزمره"
                             className="h-full w-full object-cover"
                           />
                           <span className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent" />
                           <span className="absolute inset-x-0 bottom-0 p-4 text-ivory">
-                            <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ivory/80">
-                              Featured
-                            </span>
-                            <span className="mt-1 block font-display text-[17px] leading-tight">
-                              The Everyday Collection
+                            <span className="block text-[10px] font-medium text-ivory/80">ویژه</span>
+                            <span className="mt-1 block font-display text-[17px] font-medium leading-tight">
+                              مجموعه روزمره
                             </span>
                           </span>
                         </Link>
@@ -135,6 +134,14 @@ export default function Header() {
                     </div>
                   </div>
                 </div>
+              ) : item.to.includes('?') ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="relative rounded-pill px-4 py-2 text-[13px] font-medium text-charcoal/85 transition-colors duration-200 hover:text-terracotta"
+                >
+                  {item.label}
+                </Link>
               ) : (
                 <NavLink
                   key={item.label}
@@ -150,7 +157,7 @@ export default function Header() {
                     <>
                       {item.label}
                       <span
-                        className={`absolute inset-x-4 -bottom-0.5 h-px origin-left bg-terracotta transition-transform duration-300 ${
+                        className={`absolute inset-x-4 -bottom-0.5 h-px origin-right bg-terracotta transition-transform duration-300 ${
                           isActive ? 'scale-x-100' : 'scale-x-0'
                         }`}
                       />
@@ -161,45 +168,45 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Right: actions */}
+          {/* End: actions */}
           <div className="flex items-center justify-end gap-0.5 lg:flex-1">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search products"
+              aria-label="جستجوی محصولات"
               className="grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory hover:text-terracotta"
             >
               <Search size={19} strokeWidth={1.6} />
             </button>
             <Link
               to="/account"
-              aria-label="Your account"
+              aria-label="حساب کاربری شما"
               className="hidden h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory hover:text-terracotta sm:grid"
             >
               <User size={19} strokeWidth={1.6} />
             </Link>
             <Link
               to="/wishlist"
-              aria-label={`Wishlist, ${wishlist.length} items`}
+              aria-label={`علاقه‌مندی‌ها، ${formatNumber(wishlist.length)} مورد`}
               className="relative grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory hover:text-terracotta"
             >
               <Heart size={19} strokeWidth={1.6} />
               {wishlist.length > 0 && (
-                <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[9px] font-semibold leading-none text-ivory">
-                  {wishlist.length}
+                <span className="absolute end-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[9px] font-semibold leading-none text-ivory">
+                  {formatNumber(wishlist.length)}
                 </span>
               )}
             </Link>
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              aria-label={`Shopping bag, ${cartCount} items`}
+              aria-label={`سبد خرید، ${formatNumber(cartCount)} مورد`}
               className="relative grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory hover:text-terracotta"
             >
               <ShoppingBag size={19} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-terracotta px-1 text-[10px] font-semibold leading-none text-ivory">
-                  {cartCount}
+                <span className="absolute end-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-terracotta px-1 text-[10px] font-semibold leading-none text-ivory">
+                  {formatNumber(cartCount)}
                 </span>
               )}
             </button>

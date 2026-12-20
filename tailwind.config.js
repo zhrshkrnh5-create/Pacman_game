@@ -14,8 +14,8 @@ export default {
         charcoal: '#27231F',
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        display: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
       },
       letterSpacing: {
         label: '0.18em',
@@ -45,6 +45,10 @@ export default {
           from: { transform: 'translateX(100%)' },
           to: { transform: 'translateX(0)' },
         },
+        'slide-in-end': {
+          from: { transform: 'translateX(-100%)' },
+          to: { transform: 'translateX(0)' },
+        },
         'fade-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
@@ -53,6 +57,7 @@ export default {
       animation: {
         'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both',
         'slide-in': 'slide-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both',
+        'slide-in-end': 'slide-in-end 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both',
         'fade-in': 'fade-in 0.3s ease both',
       },
     },

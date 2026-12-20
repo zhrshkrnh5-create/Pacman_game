@@ -1,11 +1,12 @@
 import { Check, RotateCcw } from 'lucide-react'
 import { categories, colorFilters, materials, priceBounds } from '../../data/products.js'
 import { collections } from '../../data/content.js'
+import { formatNumber, formatPrice, fromPersianDigits } from '../../lib/format.js'
 
 function Section({ title, children }) {
   return (
     <div className="border-b border-beige/70 py-5 first:pt-0 last:border-b-0">
-      <h3 className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brown/80">{title}</h3>
+      <h3 className="mb-3.5 text-[12px] font-semibold text-brown/80">{title}</h3>
       {children}
     </div>
   )
@@ -26,33 +27,38 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
     update(key, Math.min(priceBounds.max, Math.max(0, num)))
   }
 
+  const handlePriceInput = (key, raw) => {
+    const digits = fromPersianDigits(raw).replace(/[^\d]/g, '')
+    setPrice(key, digits === '' ? 0 : Number(digits))
+  }
+
   return (
     <div>
       <div className="mb-4 flex items-center justify-between">
-        <p className="font-display text-[20px] text-charcoal">Filters</p>
+        <p className="font-display text-[20px] font-medium text-charcoal">فیلترها</p>
         {activeCount > 0 && (
           <button
             type="button"
             onClick={clearAll}
             className="inline-flex items-center gap-1.5 text-[12px] font-medium text-terracotta transition hover:text-rust"
           >
-            <RotateCcw size={12} /> Clear all
+            <RotateCcw size={12} /> پاک کردن همه
           </button>
         )}
       </div>
 
       {!lockedCategory && (
-        <Section title="Category">
+        <Section title="دسته‌بندی">
           <ul className="space-y-1">
             <li>
               <button
                 type="button"
                 onClick={() => update('category', '')}
-                className={`w-full rounded-lg px-2.5 py-2 text-left text-[14px] transition ${
+                className={`w-full rounded-lg px-2.5 py-2 text-start text-[14px] transition ${
                   !category ? 'bg-ivory font-medium text-terracotta' : 'text-brown hover:bg-ivory hover:text-charcoal'
                 }`}
               >
-                All Products
+                همه محصولات
               </button>
             </li>
             {categories.map((cat) => (
@@ -60,7 +66,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
                 <button
                   type="button"
                   onClick={() => update('category', cat.slug)}
-                  className={`w-full rounded-lg px-2.5 py-2 text-left text-[14px] transition ${
+                  className={`w-full rounded-lg px-2.5 py-2 text-start text-[14px] transition ${
                     category === cat.slug
                       ? 'bg-ivory font-medium text-terracotta'
                       : 'text-brown hover:bg-ivory hover:text-charcoal'
@@ -74,7 +80,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
         </Section>
       )}
 
-      <Section title="Collection">
+      <Section title="مجموعه">
         <div className="space-y-1">
           {collections.map((col) => (
             <label
@@ -89,7 +95,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
                 className="sr-only"
               />
               <span
-                className={`grid h-4 w-4 place-items-center rounded-full border transition ${
+                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border transition ${
                   collection === col.slug ? 'border-terracotta bg-terracotta' : 'border-taupe/60 bg-ivory'
                 }`}
               >
@@ -105,57 +111,61 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
               !collection ? 'font-medium text-terracotta' : 'text-brown/70 hover:text-charcoal'
             }`}
           >
-            Any collection
+            همه مجموعه‌ها
           </button>
         </div>
       </Section>
 
-      <Section title="Price">
+      <Section title="قیمت">
         <div className="px-0.5">
-          <div className="flex items-center justify-between text-[13px] text-brown">
-            <span>€{min}</span>
-            <span>€{max}</span>
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[12px] text-brown">
+            <span>از {formatPrice(min)}</span>
+            <span>تا {formatPrice(max)}</span>
           </div>
           <input
             type="range"
             min={priceBounds.min}
             max={priceBounds.max}
-            step={1}
+            step={10000}
             value={max}
             onChange={(e) => setPrice('max', Math.max(Number(e.target.value), min))}
-            aria-label="Maximum price"
+            aria-label="حداکثر قیمت"
             className="range-slider mt-3 w-full"
           />
           <div className="mt-4 grid grid-cols-2 gap-2">
             <label className="relative">
-              <span className="sr-only">Minimum price</span>
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-brown/60">€</span>
+              <span className="sr-only">حداقل قیمت</span>
+              <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[11px] text-brown/60">
+                تومان
+              </span>
               <input
-                type="number"
-                min={0}
-                max={max}
-                value={min}
-                onChange={(e) => setPrice('min', Math.min(Number(e.target.value) || 0, max))}
-                className="w-full rounded-lg border border-beige bg-ivory py-2 pl-6 pr-2 text-[13px] focus:border-terracotta focus:outline-none"
+                type="text"
+                inputMode="numeric"
+                value={formatNumber(min)}
+                onChange={(e) => handlePriceInput('min', e.target.value)}
+                aria-label="حداقل قیمت"
+                className="w-full rounded-lg border border-beige bg-ivory py-2 pe-2 ps-14 text-[13px] focus:border-terracotta focus:outline-none"
               />
             </label>
             <label className="relative">
-              <span className="sr-only">Maximum price</span>
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-brown/60">€</span>
+              <span className="sr-only">حداکثر قیمت</span>
+              <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[11px] text-brown/60">
+                تومان
+              </span>
               <input
-                type="number"
-                min={min}
-                max={priceBounds.max}
-                value={max}
-                onChange={(e) => setPrice('max', Math.max(Number(e.target.value) || 0, min))}
-                className="w-full rounded-lg border border-beige bg-ivory py-2 pl-6 pr-2 text-[13px] focus:border-terracotta focus:outline-none"
+                type="text"
+                inputMode="numeric"
+                value={formatNumber(max)}
+                onChange={(e) => handlePriceInput('max', e.target.value)}
+                aria-label="حداکثر قیمت"
+                className="w-full rounded-lg border border-beige bg-ivory py-2 pe-2 ps-14 text-[13px] focus:border-terracotta focus:outline-none"
               />
             </label>
           </div>
         </div>
       </Section>
 
-      <Section title="Colour">
+      <Section title="رنگ">
         <div className="grid grid-cols-2 gap-x-2 gap-y-1.5">
           {colorFilters.map((color) => {
             const active = colors.includes(color.name)
@@ -165,7 +175,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
                 type="button"
                 onClick={() => toggleList('colors', color.name)}
                 aria-pressed={active}
-                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition ${
+                className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-[13px] transition ${
                   active ? 'bg-ivory font-medium text-charcoal' : 'text-brown hover:bg-ivory'
                 }`}
               >
@@ -179,7 +189,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
                     <Check
                       size={11}
                       strokeWidth={2.6}
-                      className={color.name === 'Ivory' || color.name === 'Cream' || color.name === 'Soft Beige' ? 'text-charcoal' : 'text-ivory'}
+                      className={color.light ? 'text-charcoal' : 'text-ivory'}
                     />
                   )}
                 </span>
@@ -190,7 +200,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
         </div>
       </Section>
 
-      <Section title="Material">
+      <Section title="جنس پارچه">
         <ul className="space-y-1">
           {materials.map((m) => {
             const active = selectedMaterials.includes(m.slug)
@@ -200,7 +210,7 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
                   type="button"
                   onClick={() => toggleList('materials', m.slug)}
                   aria-pressed={active}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[14px] transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-[14px] transition ${
                     active ? 'font-medium text-charcoal' : 'text-brown hover:text-charcoal'
                   }`}
                 >
@@ -219,23 +229,23 @@ export default function FilterControls({ filters, update, clearAll, lockedCatego
         </ul>
       </Section>
 
-      <Section title="Availability">
+      <Section title="موجودی">
         <button
           type="button"
           role="switch"
           aria-checked={inStock}
           onClick={() => update('inStock', !inStock)}
-          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[14px] text-brown transition hover:text-charcoal"
+          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-start text-[14px] text-brown transition hover:text-charcoal"
         >
-          In stock only
+          فقط کالاهای موجود
           <span
-            className={`relative h-5 w-9 rounded-full transition-colors duration-300 ${
+            className={`relative h-5 w-9 shrink-0 rounded-full transition-colors duration-300 ${
               inStock ? 'bg-terracotta' : 'bg-beige'
             }`}
           >
             <span
               className={`absolute top-0.5 h-4 w-4 rounded-full bg-ivory shadow transition-all duration-300 ${
-                inStock ? 'left-[18px]' : 'left-0.5'
+                inStock ? 'start-[18px]' : 'start-0.5'
               }`}
             />
           </span>

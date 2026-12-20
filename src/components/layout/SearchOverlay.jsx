@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Search, X } from 'lucide-react'
 import { useStore } from '../../context/StoreContext.jsx'
-import { products } from '../../data/products.js'
-import { formatPrice } from '../../lib/format.js'
+import { categories, products } from '../../data/products.js'
+import { formatPrice, normalizeFa } from '../../lib/format.js'
 
 export default function SearchOverlay() {
   const { searchOpen, setSearchOpen } = useStore()
@@ -25,15 +25,16 @@ export default function SearchOverlay() {
   }, [searchOpen, setSearchOpen])
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = normalizeFa(query.trim())
     if (!q) return []
     return products
-      .filter((p) =>
-        [p.name, p.category.replace(/-/g, ' '), p.material, p.tagline]
-          .join(' ')
-          .toLowerCase()
-          .includes(q),
-      )
+      .filter((p) => {
+        const cat = categories.find((c) => c.slug === p.category)
+        const haystack = normalizeFa(
+          [p.name, cat?.name, p.material, p.tagline, ...p.colors.map((c) => c.name)].join(' '),
+        )
+        return haystack.includes(q)
+      })
       .slice(0, 5)
   }, [query])
 
@@ -53,12 +54,12 @@ export default function SearchOverlay() {
   }
 
   return (
-    <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="Search">
+    <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label="جستجو">
       <button
         type="button"
         className="absolute inset-0 animate-fade-in bg-charcoal/45 backdrop-blur-sm"
         onClick={close}
-        aria-label="Close search"
+        aria-label="بستن جستجو"
       />
       <div className="relative mx-auto mt-[10vh] w-[calc(100%-2rem)] max-w-2xl animate-fade-up">
         <div className="overflow-hidden rounded-card border border-beige/70 bg-ivory shadow-float">
@@ -69,14 +70,14 @@ export default function SearchOverlay() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search towels, linens, accessories…"
-              aria-label="Search products"
+              placeholder="جستجوی حوله، کتان، اکسسوری…"
+              aria-label="جستجوی محصولات"
               className="w-full bg-transparent text-[16px] text-charcoal placeholder:text-taupe focus:outline-none"
             />
             <button
               type="button"
               onClick={close}
-              aria-label="Close search"
+              aria-label="بستن جستجو"
               className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-brown transition hover:bg-cream"
             >
               <X size={18} strokeWidth={1.6} />
@@ -86,9 +87,9 @@ export default function SearchOverlay() {
           <div className="max-h-[55vh] overflow-y-auto p-3">
             {!query.trim() && (
               <div className="px-3 py-6 text-center">
-                <p className="eyebrow mb-3">Popular searches</p>
+                <p className="eyebrow mb-3">جستجوهای محبوب</p>
                 <div className="flex flex-wrap justify-center gap-2">
-                  {['Waffle towel', 'Striped', 'Linen', 'Gift set', 'Oven mitt'].map((term) => (
+                  {['حوله وافل', 'راه‌راه', 'کتان', 'ست هدیه', 'دستکش فر'].map((term) => (
                     <button
                       key={term}
                       type="button"
@@ -104,8 +105,10 @@ export default function SearchOverlay() {
 
             {query.trim() && results.length === 0 && (
               <div className="px-3 py-8 text-center">
-                <p className="font-display text-[20px] text-charcoal">No pieces found for “{query}”</p>
-                <p className="mt-1 text-[14px] text-brown/70">Try a broader term, or browse the full collection.</p>
+                <p className="font-display text-[20px] text-charcoal">محصولی برای «{query}» پیدا نشد</p>
+                <p className="mt-1 text-[14px] text-brown/70">
+                  عبارت دیگری را امتحان کنید یا همه مجموعه را ببینید.
+                </p>
               </div>
             )}
 
@@ -125,12 +128,14 @@ export default function SearchOverlay() {
                         loading="lazy"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-display text-[16px] text-charcoal">
+                        <span className="block truncate font-display text-[16px] font-medium text-charcoal">
                           {product.name}
                         </span>
                         <span className="mt-0.5 block truncate text-[12px] text-brown/65">{product.tagline}</span>
                       </span>
-                      <span className="text-[14px] font-medium text-charcoal">{formatPrice(product.price)}</span>
+                      <span className="whitespace-nowrap text-[13px] font-medium text-charcoal">
+                        {formatPrice(product.price)}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -141,10 +146,10 @@ export default function SearchOverlay() {
               <button
                 type="button"
                 onClick={submit}
-                className="mt-2 flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-charcoal transition hover:bg-beige/50"
+                className="mt-2 flex w-full items-center justify-between rounded-2xl bg-cream px-4 py-3 text-[12px] font-medium text-charcoal transition hover:bg-beige/50"
               >
-                View all results for “{query.trim()}”
-                <ArrowRight size={15} />
+                مشاهده همه نتایج برای «{query.trim()}»
+                <ArrowRight size={15} className="rtl:rotate-180" />
               </button>
             )}
           </div>

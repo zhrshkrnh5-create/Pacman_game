@@ -5,24 +5,25 @@ import FilterControls from '../components/product/FilterControls.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import Button from '../components/ui/Button.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
-import { categories, priceBounds, products } from '../data/products.js'
+import { categories, materials, priceBounds, products } from '../data/products.js'
 import { collections } from '../data/content.js'
+import { formatNumber, formatPrice, normalizeFa } from '../lib/format.js'
 
 const SORT_OPTIONS = [
-  { value: 'featured', label: 'Featured' },
-  { value: 'best-selling', label: 'Best Selling' },
-  { value: 'price-asc', label: 'Price: Low to High' },
-  { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'newest', label: 'Newest Arrivals' },
+  { value: 'featured', label: 'پیشنهاد ما' },
+  { value: 'best-selling', label: 'پرفروش‌ترین' },
+  { value: 'price-asc', label: 'ارزان‌ترین' },
+  { value: 'price-desc', label: 'گران‌ترین' },
+  { value: 'newest', label: 'جدیدترین‌ها' },
 ]
 
 const splitList = (value) => (value ? value.split(',').filter(Boolean) : [])
 
 export default function Shop({
   lockedCategory = null,
-  eyebrow = 'Shop',
-  title = 'The Full Collection',
-  description = 'Waffle weaves, striped tea towels and everyday cotton pieces — woven in small batches from natural fibres.',
+  eyebrow = 'فروشگاه',
+  title = 'همه مجموعه',
+  description = 'بافت‌های وافل، حوله‌های چای‌خوری راه‌راه و قطعه‌های نخی روزمره — بافته‌شده در دسته‌های کوچک از الیاف طبیعی.',
 }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const [panelOpen, setPanelOpen] = useState(false)
@@ -68,8 +69,6 @@ export default function Shop({
     setSearchParams(next, { replace: true })
   }
 
-  const clearSearch = () => update('q', '')
-
   useEffect(() => {
     if (!panelOpen) return
     const onKey = (e) => e.key === 'Escape' && setPanelOpen(false)
@@ -82,7 +81,7 @@ export default function Shop({
   }, [panelOpen])
 
   const filtered = useMemo(() => {
-    const q = filters.q.trim().toLowerCase()
+    const q = normalizeFa(filters.q.trim())
     const list = products.filter((p) => {
       if (filters.category && p.category !== filters.category) return false
       if (filters.collection && !p.collections.includes(filters.collection)) return false
@@ -91,9 +90,12 @@ export default function Shop({
       if (filters.materials.length && !filters.materials.includes(p.materialSlug)) return false
       if (filters.inStock && !p.inStock) return false
       if (q) {
-        const haystack = [p.name, p.tagline, p.description, p.material, p.category.replace(/-/g, ' ')]
-          .join(' ')
-          .toLowerCase()
+        const cat = categories.find((c) => c.slug === p.category)
+        const haystack = normalizeFa(
+          [p.name, p.tagline, p.description, p.material, cat?.name, ...p.colors.map((c) => c.name)].join(
+            ' ',
+          ),
+        )
         if (!haystack.includes(q)) return false
       }
       return true
@@ -126,7 +128,7 @@ export default function Shop({
 
   const activeChips = useMemo(() => {
     const chips = []
-    if (filters.q) chips.push({ key: 'q', label: `“${filters.q}”`, clear: () => update('q', '') })
+    if (filters.q) chips.push({ key: 'q', label: `«${filters.q}»`, clear: () => update('q', '') })
     if (!lockedCategory && filters.category) {
       const cat = categories.find((c) => c.slug === filters.category)
       chips.push({ key: 'category', label: cat?.name || filters.category, clear: () => update('category', '') })
@@ -138,7 +140,7 @@ export default function Shop({
     if (filters.min > priceBounds.min || filters.max < priceBounds.max) {
       chips.push({
         key: 'price',
-        label: `€${filters.min} – €${filters.max}`,
+        label: `${formatPrice(filters.min)} تا ${formatPrice(filters.max)}`,
         clear: () => {
           const next = new URLSearchParams(searchParams)
           next.delete('min')
@@ -147,12 +149,14 @@ export default function Shop({
         },
       })
     }
-    filters.colors.forEach((c) => chips.push({ key: `color-${c}`, label: c, clear: () => update('colors', filters.colors.filter((v) => v !== c)) }))
+    filters.colors.forEach((c) =>
+      chips.push({ key: `color-${c}`, label: c, clear: () => update('colors', filters.colors.filter((v) => v !== c)) }),
+    )
     filters.materials.forEach((m) => {
-      const mat = categories && products.find((p) => p.materialSlug === m)?.material
+      const mat = materials.find((item) => item.slug === m)?.name
       chips.push({ key: `mat-${m}`, label: mat || m, clear: () => update('materials', filters.materials.filter((v) => v !== m)) })
     })
-    if (filters.inStock) chips.push({ key: 'stock', label: 'In stock', clear: () => update('inStock', false) })
+    if (filters.inStock) chips.push({ key: 'stock', label: 'فقط کالاهای موجود', clear: () => update('inStock', false) })
     return chips
   }, [filters, lockedCategory, searchParams, setSearchParams])
 
@@ -168,9 +172,9 @@ export default function Shop({
         <div className="shell py-10 lg:py-14">
           <p className="eyebrow mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-terracotta/60" />
-            {activeCollection ? 'Collection' : eyebrow}
+            {activeCollection ? 'مجموعه' : eyebrow}
           </p>
-          <h1 className="display max-w-2xl text-balance text-[38px] sm:text-[48px] lg:text-[56px]">
+          <h1 className="display max-w-2xl text-balance text-[34px] sm:text-[44px] lg:text-[50px]">
             {activeCollection ? activeCollection.title : title}
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-brown/80">
@@ -201,28 +205,27 @@ export default function Shop({
               <button
                 type="button"
                 onClick={() => setPanelOpen(true)}
-                className="inline-flex items-center gap-2 rounded-pill border border-charcoal/20 bg-ivory px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.13em] text-charcoal transition hover:border-terracotta hover:text-terracotta lg:hidden"
+                className="inline-flex items-center gap-2 rounded-pill border border-charcoal/20 bg-ivory px-4 py-2.5 text-[12px] font-medium text-charcoal transition hover:border-terracotta hover:text-terracotta lg:hidden"
               >
                 <SlidersHorizontal size={14} />
-                Filters
+                فیلترها
                 {activeCount > 0 && (
                   <span className="grid h-5 min-w-5 place-items-center rounded-full bg-terracotta px-1 text-[10px] text-ivory">
-                    {activeCount}
+                    {formatNumber(activeCount)}
                   </span>
                 )}
               </button>
               <p className="text-[13px] text-brown/75">
-                <span className="font-medium text-charcoal">{filtered.length}</span>{' '}
-                {filtered.length === 1 ? 'piece' : 'pieces'}
+                <span className="font-medium text-charcoal">{formatNumber(filtered.length)}</span> محصول
               </p>
             </div>
 
             <label className="flex items-center gap-2 text-[13px] text-brown/75">
-              <span className="hidden sm:inline">Sort by</span>
+              <span className="hidden sm:inline">مرتب‌سازی:</span>
               <select
                 value={filters.sort}
                 onChange={(e) => update('sort', e.target.value)}
-                aria-label="Sort products"
+                aria-label="مرتب‌سازی محصولات"
                 className="cursor-pointer rounded-pill border border-charcoal/15 bg-ivory px-4 py-2.5 text-[13px] font-medium text-charcoal focus:border-terracotta focus:outline-none"
               >
                 {SORT_OPTIONS.map((opt) => (
@@ -251,9 +254,9 @@ export default function Shop({
               <button
                 type="button"
                 onClick={clearAll}
-                className="ml-1 text-[12px] font-medium text-terracotta underline-offset-2 hover:underline"
+                className="ms-1 text-[12px] font-medium text-terracotta underline-offset-2 hover:underline"
               >
-                Clear all
+                پاک کردن همه
               </button>
             </div>
           )}
@@ -272,12 +275,14 @@ export default function Shop({
             </div>
           ) : (
             <div className="flex flex-col items-center rounded-card border border-dashed border-beige bg-ivory/60 px-6 py-20 text-center">
-              <p className="font-display text-[26px] text-charcoal">No pieces match these filters</p>
+              <p className="font-display text-[24px] font-medium text-charcoal">
+                محصولی با این فیلترها پیدا نشد
+              </p>
               <p className="mt-2 max-w-sm text-[14px] text-brown/70">
-                Try removing a filter or two — our full collection is only a click away.
+                یکی دو فیلتر را بردارید — همه مجموعه فقط یک کلیک دورتر است.
               </p>
               <Button type="button" onClick={clearAll} className="mt-6">
-                Clear filters
+                پاک کردن فیلترها
               </Button>
             </div>
           )}
@@ -286,21 +291,21 @@ export default function Shop({
 
       {/* Mobile filter panel */}
       {panelOpen && (
-        <div className="fixed inset-0 z-[75] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+        <div className="fixed inset-0 z-[75] lg:hidden" role="dialog" aria-modal="true" aria-label="فیلترها">
           <button
             type="button"
             className="absolute inset-0 animate-fade-in bg-charcoal/40 backdrop-blur-sm"
             onClick={() => setPanelOpen(false)}
-            aria-label="Close filters"
+            aria-label="بستن فیلترها"
           />
-          <div className="absolute inset-y-0 left-0 flex w-[90%] max-w-sm animate-slide-in flex-col bg-cream shadow-float">
+          <div className="absolute inset-y-0 start-0 flex w-[90%] max-w-sm animate-slide-in flex-col bg-cream shadow-float">
             <div className="flex items-center justify-between border-b border-beige/70 px-5 py-4">
-              <p className="font-display text-[22px] text-charcoal">Refine your selection</p>
+              <p className="font-display text-[20px] font-medium text-charcoal">انتخاب‌های خود را دقیق‌تر کنید</p>
               <button
                 type="button"
                 onClick={() => setPanelOpen(false)}
-                aria-label="Close filters"
-                className="grid h-10 w-10 place-items-center rounded-full text-charcoal transition hover:bg-ivory"
+                aria-label="بستن فیلترها"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-charcoal transition hover:bg-ivory"
               >
                 <X size={20} strokeWidth={1.6} />
               </button>
@@ -316,7 +321,7 @@ export default function Shop({
             </div>
             <div className="border-t border-beige/70 bg-cream px-5 py-4">
               <Button type="button" size="lg" className="w-full" onClick={() => setPanelOpen(false)}>
-                Show {filtered.length} {filtered.length === 1 ? 'piece' : 'pieces'}
+                نمایش {formatNumber(filtered.length)} محصول
               </Button>
             </div>
           </div>

@@ -1,59 +1,58 @@
 // ---------------------------------------------------------------------------
-// TERRA & THREAD — editorial content, navigation and brand copy
+// TERRA & THREAD — محتوای تحریریه، ناوبری و متن‌های برند
 // ---------------------------------------------------------------------------
 
 export const brand = {
   name: 'TERRA & THREAD',
-  tagline: 'Kitchen Textiles',
+  tagline: 'منسوجات آشپزخانه',
   instagramUrl: 'https://instagram.com/',
   email: 'hello@terraandthread.example',
   phone: '+351 210 000 000',
-  address: 'Rua das Flores 24, 1200-195 Lisbon, Portugal',
-  freeShippingThreshold: 75,
-  standardShipping: 5.9,
-  expressShipping: 9.5,
+  address: 'روآ داس فلورس ۲۴، ۱۲۰۰-۱۹۵ لیسبون، پرتغال',
+  freeShippingThreshold: 750000,
+  standardShipping: 59000,
+  expressShipping: 95000,
 }
 
 export const mainNav = [
-  { label: 'Home', to: '/' },
-  { label: 'Shop', to: '/shop', dropdown: 'shop' },
-  { label: 'Collections', to: '/collections' },
-  { label: 'Kitchen Essentials', to: '/kitchen-essentials' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'خانه', to: '/' },
+  { label: 'فروشگاه', to: '/shop', dropdown: 'shop' },
+  { label: 'مجموعه‌ها', to: '/collections' },
+  { label: 'محصولات جدید', to: '/shop?sort=newest' },
+  { label: 'درباره ما', to: '/about' },
+  { label: 'تماس با ما', to: '/contact' },
 ]
 
 export const collections = [
   {
     slug: 'everyday',
-    title: 'The Everyday Collection',
-    subtitle: 'Woven for daily rituals',
-    description:
-      'Beautiful textures, timeless colors, and thoughtful details for the heart of your home.',
+    title: 'مجموعه روزمره',
+    subtitle: 'بافته‌شده برای آیین‌های هر روز',
+    description: 'بافت‌های زیبا، رنگ‌های ماندگار و جزئیات اندیشیده‌شده برای قلب خانه شما.',
     image: '/images/collection-wide.jpg',
     span: 'wide',
   },
   {
     slug: 'waffle-atelier',
-    title: 'The Waffle Atelier',
-    subtitle: 'Airy honeycomb weaves',
-    description: 'Lightweight, quick-drying waffle towels in our signature terracotta and ivory.',
+    title: 'کارگاه وافل',
+    subtitle: 'بافت‌های لانه‌زنبوری سبک',
+    description: 'حوله‌های وافل سبک و زودخشک در رنگ‌های امضای برند: تراکوتا و شیری.',
     image: '/images/cat-waffle.jpg',
     span: 'tall',
   },
   {
     slug: 'terracotta-table',
-    title: 'Terracotta Table',
-    subtitle: 'Sun-baked tones',
-    description: 'Warm rust, clay and ochre pieces for a kitchen that feels lived in.',
+    title: 'میز تراکوتا',
+    subtitle: 'رنگ‌های آفتاب‌خورده',
+    description: 'قطعه‌هایی با رنگ‌های زنگاری، رسی و اخرایی گرم برای آشپزخانه‌ای که حس زندگی دارد.',
     image: '/images/cat-striped.jpg',
     span: 'tall',
   },
   {
     slug: 'gift-sets',
-    title: 'Gift Sets & Bundles',
-    subtitle: 'Wrapped with care',
-    description: 'Thoughtfully gathered sets for housewarmings, weddings and slow mornings.',
+    title: 'ست‌های هدیه و پکیج‌ها',
+    subtitle: 'بسته‌بندی‌شده با عشق',
+    description: 'ست‌هایی گلچین‌شده برای خانه‌نوازی، عروسی و صبح‌های آرام.',
     image: '/images/product-bundle.jpg',
     span: 'tall',
   },
@@ -62,172 +61,175 @@ export const collections = [
 export const brandValues = [
   {
     icon: 'leaf',
-    title: 'Thoughtful Materials',
-    text: 'Carefully selected fabrics for everyday comfort.',
+    title: 'مواد اولیه اندیشیده‌شده',
+    text: 'پارچه‌هایی با دقت انتخاب‌شده برای آسایش هر روز.',
   },
   {
     icon: 'layers',
-    title: 'Timeless Design',
-    text: 'Simple patterns and colors that never go out of style.',
+    title: 'طراحی ماندگار',
+    text: 'طرح‌ها و رنگ‌های ساده‌ای که هرگز از مد نمی‌افتند.',
   },
   {
     icon: 'pot',
-    title: 'Everyday Functionality',
-    text: 'Beautiful textiles made for real kitchens and everyday use.',
+    title: 'کاربردی برای هر روز',
+    text: 'منسوجات زیبایی ساخته‌شده برای آشپزخانه‌های واقعی و استفاده روزمره.',
   },
 ]
 
 export const instagramPosts = [
-  { image: '/images/life-hanging.jpg', caption: 'Morning light on the kitchen rail' },
-  { image: '/images/product-terracotta-waffle.jpg', caption: 'The waffle weave, up close' },
-  { image: '/images/life-table.jpg', caption: 'Slow breakfasts, soft linen' },
-  { image: '/images/cat-accessories.jpg', caption: 'A corner for the wooden spoons' },
-  { image: '/images/hero-detail-waffle.jpg', caption: 'Texture you can almost feel' },
-  { image: '/images/life-chair.jpg', caption: 'Folded and ready for the day' },
+  { image: '/images/life-hanging.jpg', caption: 'نور صبح روی میله حوله آشپزخانه' },
+  { image: '/images/product-terracotta-waffle.jpg', caption: 'بافت وافل از نزدیک' },
+  { image: '/images/life-table.jpg', caption: 'صبحانه‌های آرام، کتان لطیف' },
+  { image: '/images/cat-accessories.jpg', caption: 'گوشه‌ای برای قاشق‌های چوبی' },
+  { image: '/images/hero-detail-waffle.jpg', caption: 'بافتی که تقریباً می‌توانی لمسش کنی' },
+  { image: '/images/life-chair.jpg', caption: 'تاشده و آماده برای شروع روز' },
 ]
 
 export const shopFooter = [
-  { label: 'All Products', to: '/shop' },
-  { label: 'Kitchen Towels', to: '/shop?category=waffle-towels' },
-  { label: 'New Arrivals', to: '/shop?sort=newest' },
-  { label: 'Bestsellers', to: '/shop?sort=best-selling' },
+  { label: 'همه محصولات', to: '/shop' },
+  { label: 'حوله‌های آشپزخانه', to: '/shop?category=waffle-towels' },
+  { label: 'محصولات جدید', to: '/shop?sort=newest' },
+  { label: 'پرفروش‌ترین‌ها', to: '/shop?sort=best-selling' },
 ]
 
 export const careFooter = [
-  { label: 'Contact Us', to: '/contact' },
-  { label: 'Shipping & Returns', to: '/info/shipping-returns' },
-  { label: 'FAQs', to: '/info/faqs' },
-  { label: 'Care Guide', to: '/info/care-guide' },
+  { label: 'تماس با ما', to: '/contact' },
+  { label: 'ارسال و بازگشت کالا', to: '/info/shipping-returns' },
+  { label: 'سوالات متداول', to: '/info/faqs' },
+  { label: 'راهنمای نگهداری', to: '/info/care-guide' },
 ]
 
 export const aboutFooter = [
-  { label: 'Our Story', to: '/about' },
-  { label: 'Our Philosophy', to: '/info/philosophy' },
-  { label: 'Privacy Policy', to: '/info/privacy' },
-  { label: 'Terms & Conditions', to: '/info/terms' },
+  { label: 'داستان ما', to: '/about' },
+  { label: 'فلسفه ما', to: '/info/philosophy' },
+  { label: 'حریم خصوصی', to: '/info/privacy' },
+  { label: 'قوانین و مقررات', to: '/info/terms' },
 ]
 
 export const infoPages = {
   'shipping-returns': {
-    eyebrow: 'Customer Care',
-    title: 'Shipping & Returns',
-    intro: 'Everything you need to know about receiving your textiles — and sending them back if they are not quite right.',
+    eyebrow: 'خدمات مشتری',
+    title: 'ارسال و بازگشت کالا',
+    intro:
+      'هر آنچه برای دریافت منسوجات‌تان لازم است بدانید — و اگر چیزی کاملاً مطابق میلتان نبود، راه بازگرداندن آن.',
     sections: [
       {
-        heading: 'Shipping',
-        body: 'Orders are dispatched from our Lisbon studio within 1–2 business days. Standard delivery takes 3–5 business days across Europe and is complimentary on orders over €75. Express delivery (1–2 business days) is available at checkout for €9.50.',
+        heading: 'ارسال',
+        body: 'سفارش‌ها ظرف ۱ تا ۲ روز کاری از استودیوی ما در لیسبون ارسال می‌شوند. ارسال عادی در سراسر اروپا ۳ تا ۵ روز کاری زمان می‌برد و برای سفارش‌های بالای ۷۵۰٬۰۰۰ تومان رایگان است. ارسال اکسپرس (۱ تا ۲ روز کاری) با هزینه ۹۵٬۰۰۰ تومان در مرحله پرداخت قابل انتخاب است.',
       },
       {
-        heading: 'Returns',
-        body: 'We want you to love every piece. If something is not right, you may return unused items in their original packaging within 30 days of delivery for a full refund. Simply reply to your order confirmation and we will send a prepaid return label.',
+        heading: 'بازگشت کالا',
+        body: 'دوست داریم از تک‌تک قطعه‌ها راضی باشید. اگر چیزی مطابق میل‌تان نبود، می‌توانید کالاهای استفاده‌نشده را در بسته‌بندی اصلی، تا ۳۰ روز پس از تحویل، برای بازگشت کامل مبلغ برگردانید. کافی است به ایمیل تأیید سفارش پاسخ دهید تا برچسب بازگشت پیش‌پرداخت‌شده را برایتان بفرستیم.',
       },
       {
-        heading: 'Exchanges',
-        body: 'Prefer another colour or size? Exchanges are free within 30 days. Once your return arrives at the studio we will dispatch your replacement the same week.',
+        heading: 'تعویض',
+        body: 'رنگ یا اندازه دیگری می‌خواهید؟ تعویض تا ۳۰ روز رایگان است. پس از رسیدن مرجوعی به استودیو، جایگزین را همان هفته برایتان ارسال می‌کنیم.',
       },
     ],
   },
   faqs: {
-    eyebrow: 'Customer Care',
-    title: 'Frequently Asked Questions',
-    intro: 'Short answers to the questions we hear most often.',
+    eyebrow: 'خدمات مشتری',
+    title: 'سوالات متداول',
+    intro: 'پاسخ‌های کوتاه به پرسش‌هایی که بیشتر از همه می‌شنویم.',
     sections: [
       {
-        heading: 'Are your towels pre-washed?',
-        body: 'Yes. Every waffle and cotton towel is pre-washed to minimise shrinkage and give it a soft, lived-in feel from the very first use.',
+        heading: 'آیا حوله‌ها پیش‌شسته هستند؟',
+        body: 'بله. همه حوله‌های وافل و نخی پیش‌شسته می‌شوند تا آب‌رفتگی به حداقل برسد و از همان اولین استفاده، حسی نرم و جاافتاده داشته باشند.',
       },
       {
-        heading: 'Will the colours fade?',
-        body: 'Our yarn-dyed pieces are colourfast and designed to hold their warmth. Wash with similar colours and avoid bleach to keep them at their best.',
+        heading: 'آیا رنگ‌ها کمرنگ می‌شوند؟',
+        body: 'قطعه‌های نخ‌رنگ ما ثبات رنگ بالایی دارند و برای حفظ گرمای رنگ‌شان طراحی شده‌اند. برای ماندگاری بهتر، آن‌ها را با رنگ‌های مشابه بشویید و از سفیدکننده استفاده نکنید.',
       },
       {
-        heading: 'Where are the textiles made?',
-        body: 'Our kitchen textiles are woven in small family-run mills in northern Portugal, using long-staple and organic cottons.',
+        heading: 'منسوجات کجا بافته می‌شوند؟',
+        body: 'منسوجات آشپزخانه ما در کارگاه‌های کوچک خانوادگی در شمال پرتغال و با پنبه‌های الیاف‌بلند و ارگانیک بافته می‌شوند.',
       },
       {
-        heading: 'Do you gift wrap?',
-        body: 'Gift sets and bundles arrive wrapped in recycled paper and tied with natural twine, with a handwritten note available at checkout.',
+        heading: 'بسته‌بندی هدیه دارید؟',
+        body: 'ست‌ها و پکیج‌های هدیه در کاغذ بازیافتی بسته‌بندی و با ریسمان طبیعی گره می‌خورند؛ یادداشت دست‌نویس هم در مرحله پرداخت قابل درخواست است.',
       },
     ],
   },
   'care-guide': {
-    eyebrow: 'Customer Care',
-    title: 'Care Guide',
-    intro: 'A little care goes a long way. Follow these simple steps to keep your textiles soft and beautiful for years.',
+    eyebrow: 'خدمات مشتری',
+    title: 'راهنمای نگهداری',
+    intro:
+      'کمی مراقبت، تفاوت زیادی می‌سازد. با این گام‌های ساده، منسوجات‌تان را سال‌ها نرم و زیبا نگه دارید.',
     sections: [
       {
-        heading: 'Washing',
-        body: 'Machine wash at 40°C with similar colours. For linen and quilted pieces we recommend a gentle 30°C cycle. Avoid bleach and fabric softener, which can reduce absorbency.',
+        heading: 'شست‌وشو',
+        body: 'با ماشین لباسشویی و دمای ۴۰ درجه، همراه با رنگ‌های مشابه بشویید. برای قطعه‌های کتان و لایه‌دوزی‌شده، برنامه ملایم ۳۰ درجه را پیشنهاد می‌کنیم. از سفیدکننده و نرم‌کننده استفاده نکنید؛ این مواد جذب آب را کاهش می‌دهند.',
       },
       {
-        heading: 'Drying',
-        body: 'Line drying gives the best drape and is kindest to the fibres. Waffle weaves can be tumble dried on low. Quilted accessories should always be line dried.',
+        heading: 'خشک‌کردن',
+        body: 'خشک‌کردن روی بند، بهترین حالت قرارگیری پارچه را حفظ می‌کند و برای الیاف ملایم‌تر است. بافت‌های وافل را می‌توان با خشک‌کن و دمای پایین خشک کرد. اکسسوری‌های لایه‌دوزی‌شده را همیشه روی بند خشک کنید.',
       },
       {
-        heading: 'Stains',
-        body: 'Treat spills quickly with cold water and a little mild soap. For oil marks, a dab of dish soap before washing works wonders.',
+        heading: 'لکه‌ها',
+        body: 'لکه‌ها را سریع با آب سرد و کمی صابون ملایم برطرف کنید. برای لکه‌های روغنی، کمی مایع ظرفشویی قبل از شست‌وشو معجزه می‌کند.',
       },
       {
-        heading: 'Wooden pieces',
-        body: 'Hand wash olive wood in warm water and dry immediately. Rub occasionally with food-safe oil to keep the grain rich.',
+        heading: 'قطعه‌های چوبی',
+        body: 'چوب زیتون را با آب گرم و دست بشویید و بلافاصله خشک کنید. هر از گاهی با روغن خوراکی مناسب، رگه‌های چوب را تغذیه کنید تا غنی بماند.',
       },
     ],
   },
   privacy: {
-    eyebrow: 'Legal',
-    title: 'Privacy Policy',
-    intro: 'Your trust matters to us. This policy explains what we collect and how we use it.',
+    eyebrow: 'حقوقی',
+    title: 'حریم خصوصی',
+    intro:
+      'اعتماد شما برای ما ارزشمند است. این سیاست توضیح می‌دهد چه اطلاعاتی جمع‌آوری می‌کنیم و چگونه از آن استفاده می‌کنیم.',
     sections: [
       {
-        heading: 'Information we collect',
-        body: 'When you place a demo order or subscribe to our newsletter, we store the details you provide — such as your name, email and shipping address — only to fulfil your request and improve your experience.',
+        heading: 'اطلاعاتی که جمع‌آوری می‌کنیم',
+        body: 'وقتی سفارش نمایشی ثبت می‌کنید یا در خبرنامه ما عضو می‌شوید، جزئیاتی را که ارائه می‌دهید — مانند نام، ایمیل و نشانی ارسال — فقط برای انجام درخواست‌تان و بهبود تجربه‌تان نگه می‌داریم.',
       },
       {
-        heading: 'How we use it',
-        body: 'We never sell your personal information. We use it to process orders, send updates you have asked for, and — with your consent — share new collections and inspiration.',
+        heading: 'نحوه استفاده از اطلاعات',
+        body: 'ما هرگز اطلاعات شخصی شما را نمی‌فروشیم. از آن برای پردازش سفارش‌ها، ارسال به‌روزرسانی‌هایی که درخواست کرده‌اید و — با رضایت شما — معرفی مجموعه‌ها و الهام‌های تازه استفاده می‌کنیم.',
       },
       {
-        heading: 'Your rights',
-        body: 'You may request access to, correction of, or deletion of your data at any time by writing to hello@terraandthread.example.',
+        heading: 'حقوق شما',
+        body: 'می‌توانید هر زمان با نوشتن به hello@terraandthread.example درخواست دسترسی، اصلاح یا حذف اطلاعات‌تان را بدهید.',
       },
     ],
   },
   terms: {
-    eyebrow: 'Legal',
-    title: 'Terms & Conditions',
-    intro: 'The gentle ground rules for shopping with TERRA & THREAD.',
+    eyebrow: 'حقوقی',
+    title: 'قوانین و مقررات',
+    intro: 'قواعد ساده و صمیمانه خرید از TERRA & THREAD.',
     sections: [
       {
-        heading: 'Orders',
-        body: 'All orders are subject to availability. This storefront is a design demonstration: placing an order does not create a binding purchase and no payment is collected.',
+        heading: 'سفارش‌ها',
+        body: 'همه سفارش‌ها به موجودی کالا بستگی دارند. این فروشگاه یک نمونه طراحی است: ثبت سفارش به معنای خرید قطعی نیست و هیچ مبلغی دریافت نمی‌شود.',
       },
       {
-        heading: 'Pricing',
-        body: 'Prices are shown in euros and include applicable taxes. We reserve the right to update prices and promotions at any time.',
+        heading: 'قیمت‌ها',
+        body: 'قیمت‌ها به تومان نمایش داده می‌شوند و شامل مالیات‌های مربوطه هستند. ما حق به‌روزرسانی قیمت‌ها و تخفیف‌ها را در هر زمان برای خود محفوظ می‌داریم.',
       },
       {
-        heading: 'Intellectual property',
-        body: 'All brand names, imagery and copy on this site belong to TERRA & THREAD and may not be reproduced without permission.',
+        heading: 'مالکیت معنوی',
+        body: 'همه نام‌های تجاری، تصاویر و متون این وب‌سایت متعلق به TERRA & THREAD است و بدون اجازه قابل بازنشر نیست.',
       },
     ],
   },
   philosophy: {
-    eyebrow: 'Our Philosophy',
-    title: 'Refined Domesticity',
+    eyebrow: 'فلسفه ما',
+    title: 'زندگی خانگی اصیل',
     intro:
-      'We believe the objects we use every day deserve the same care as the ones we save for best.',
+      'باور داریم اشیایی که هر روز استفاده می‌کنیم، به همان اندازه چیزهایی که برای بهترین روزها نگه می‌داریم، شایسته مراقبت‌اند.',
     sections: [
       {
-        heading: 'Slower, warmer living',
-        body: 'A kitchen towel is one of the most-used things in your home. We think it should feel wonderful in the hand, look beautiful on the rail, and quietly do its job for years. That belief guides every weave, colour and finish we choose.',
+        heading: 'زندگی آرام‌تر و گرم‌تر',
+        body: 'حوله آشپزخانه یکی از پرکاربردترین وسایل خانه شماست. به نظر ما باید در دست عالی باشد، روی میله زیبا دیده شود و سال‌ها بی‌سروصدا کارش را انجام دهد. این باور راهنمای انتخاب هر بافت، رنگ و پرداخت ماست.',
       },
       {
-        heading: 'Honest materials',
-        body: 'We work with long-staple cotton, European flax and hand-carved olive wood — natural materials that age gracefully and feel better with use.',
+        heading: 'مواد صادقانه',
+        body: 'ما با پنبه الیاف‌بلند، کتان اروپایی و چوب زیتون تراش‌دستی کار می‌کنیم — موادی طبیعی که با گذر زمان زیباتر می‌شوند و با استفاده بهتر حس می‌شوند.',
       },
       {
-        heading: 'Made in small batches',
-        body: 'Our textiles are woven in small runs by family-run mills in northern Portugal, so every piece receives the attention it deserves.',
+        heading: 'تولید در دسته‌های کوچک',
+        body: 'منسوجات ما در دسته‌های کوچک و توسط کارگاه‌های خانوادگی در شمال پرتغال بافته می‌شوند تا هر قطعه توجهی را که شایسته آن است دریافت کند.',
       },
     ],
   },
@@ -236,15 +238,15 @@ export const infoPages = {
 export const shippingMethods = [
   {
     id: 'standard',
-    name: 'Standard Delivery',
-    description: '3–5 business days · tracked',
+    name: 'ارسال عادی',
+    description: '۳ تا ۵ روز کاری · با کد رهگیری',
     price: brand.standardShipping,
     freeOver: brand.freeShippingThreshold,
   },
   {
     id: 'express',
-    name: 'Express Delivery',
-    description: '1–2 business days · tracked & signed',
+    name: 'ارسال اکسپرس',
+    description: '۱ تا ۲ روز کاری · با کد رهگیری و تحویل با امضا',
     price: brand.expressShipping,
     freeOver: null,
   },

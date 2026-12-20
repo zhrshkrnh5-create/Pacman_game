@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Heart } from 'lucide-react'
 import { useStore } from '../context/StoreContext.jsx'
 import { getProductById } from '../data/products.js'
+import { formatNumber } from '../lib/format.js'
 import ProductCard from '../components/product/ProductCard.jsx'
 import Button from '../components/ui/Button.jsx'
 
@@ -15,13 +16,13 @@ export default function Wishlist() {
         <div className="shell py-10 lg:py-14">
           <p className="eyebrow mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-terracotta/60" />
-            Saved for later
+            ذخیره‌شده برای بعد
           </p>
-          <h1 className="display text-[38px] sm:text-[48px] lg:text-[56px]">Your Wishlist</h1>
+          <h1 className="display text-[34px] sm:text-[44px] lg:text-[50px]">علاقه‌مندی‌های شما</h1>
           <p className="mt-3 text-[15px] text-brown/80">
             {items.length > 0
-              ? `${items.length} ${items.length === 1 ? 'piece' : 'pieces'} you’ve tucked away for later.`
-              : 'Tap the heart on any piece to keep it here for later.'}
+              ? `${formatNumber(items.length)} محصول را برای بعد کنار گذاشته‌اید.`
+              : 'روی قلب هر محصول بزنید تا برای بعد اینجا بماند.'}
           </p>
         </div>
       </section>
@@ -32,13 +33,15 @@ export default function Wishlist() {
             <span className="grid h-20 w-20 place-items-center rounded-full bg-cream text-terracotta">
               <Heart size={30} strokeWidth={1.3} />
             </span>
-            <h2 className="mt-6 font-display text-[28px] text-charcoal">Your wishlist is empty</h2>
+            <h2 className="mt-6 font-display text-[24px] font-medium text-charcoal">
+              فهرست علاقه‌مندی‌های شما خالی است
+            </h2>
             <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-brown/70">
-              Save the pieces that catch your eye and come back to them whenever you’re ready.
+              قطعه‌هایی را که توجه‌تان را جلب می‌کنند ذخیره کنید و هر زمان آماده بودید به آن‌ها برگردید.
             </p>
             <Button as={Link} to="/shop" className="mt-7">
-              Explore the collection
-              <ArrowRight size={14} />
+              مشاهده مجموعه
+              <ArrowRight size={14} className="rtl:rotate-180" />
             </Button>
           </div>
         ) : (

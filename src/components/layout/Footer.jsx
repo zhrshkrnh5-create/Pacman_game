@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Instagram, Facebook } from 'lucide-react'
 import { aboutFooter, brand, careFooter, shopFooter } from '../../data/content.js'
+import { toPersianDigits } from '../../lib/format.js'
 import Logo from '../ui/Logo.jsx'
 
 function PinterestIcon({ size = 16 }) {
@@ -20,10 +21,18 @@ const socials = [
   { label: 'Pinterest', href: 'https://pinterest.com/', icon: <PinterestIcon size={16} /> },
 ]
 
+function currentYear() {
+  try {
+    return new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date())
+  } catch {
+    return toPersianDigits(new Date().getFullYear())
+  }
+}
+
 function FooterColumn({ title, links }) {
   return (
     <div>
-      <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-beige">{title}</h3>
+      <h3 className="mb-5 text-[12px] font-semibold text-beige">{title}</h3>
       <ul className="space-y-3">
         {links.map((link) => (
           <li key={link.label}>
@@ -47,8 +56,8 @@ export default function Footer() {
         <div className="max-w-sm">
           <Logo variant="light" />
           <p className="mt-5 text-[14px] leading-relaxed text-ivory/70">
-            Thoughtfully crafted kitchen textiles that bring warmth, beauty and everyday comfort to the
-            heart of your home. Woven in small batches, made to be lived with.
+            منسوجات آشپزخانه با طراحی اندیشیده‌شده که گرما، زیبایی و آسایش هر روزه را به قلب خانه شما
+            می‌آورند. در دسته‌های کوچک بافته می‌شوند و برای زندگی ساخته شده‌اند.
           </p>
           <div className="mt-6 flex items-center gap-2.5">
             {socials.map((social) => (
@@ -66,18 +75,18 @@ export default function Footer() {
           </div>
         </div>
 
-        <FooterColumn title="Shop" links={shopFooter} />
-        <FooterColumn title="Customer Care" links={careFooter} />
-        <FooterColumn title="About" links={aboutFooter} />
+        <FooterColumn title="فروشگاه" links={shopFooter} />
+        <FooterColumn title="خدمات مشتری" links={careFooter} />
+        <FooterColumn title="درباره ما" links={aboutFooter} />
       </div>
 
       <div className="border-t border-ivory/10">
         <div className="shell flex flex-col items-center justify-between gap-3 py-6 text-[12px] text-ivory/55 sm:flex-row">
-          <p>© {new Date().getFullYear()} TERRA &amp; THREAD. All rights reserved.</p>
+          <p>© {currentYear()} TERRA &amp; THREAD. تمامی حقوق محفوظ است.</p>
           <p className="flex items-center gap-2">
-            <span>Woven in Portugal</span>
+            <span>بافته‌شده در پرتغال</span>
             <span className="h-1 w-1 rounded-full bg-terracotta" />
-            <span>Design demo storefront</span>
+            <span>فروشگاه نمایشی طراحی</span>
           </p>
         </div>
       </div>

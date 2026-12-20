@@ -5,8 +5,10 @@ import Button from '../components/ui/Button.jsx'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+const SUBJECTS = ['پرسش عمومی', 'پشتیبانی سفارش', 'ارسال و بازگشت کالا', 'فروش عمده', 'رسانه']
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: 'General enquiry', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', subject: SUBJECTS[0], message: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
 
@@ -18,10 +20,10 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault()
     const next = {}
-    if (!form.name.trim()) next.name = 'Please tell us your name.'
-    if (!form.email.trim()) next.email = 'Please enter your email address.'
-    else if (!EMAIL_RE.test(form.email.trim())) next.email = 'Please enter a valid email address.'
-    if (!form.message.trim()) next.message = 'Please write a short message.'
+    if (!form.name.trim()) next.name = 'لطفاً نام خود را بنویسید.'
+    if (!form.email.trim()) next.email = 'لطفاً نشانی ایمیل خود را وارد کنید.'
+    else if (!EMAIL_RE.test(form.email.trim())) next.email = 'لطفاً یک نشانی ایمیل معتبر وارد کنید.'
+    if (!form.message.trim()) next.message = 'لطفاً پیام کوتاهی بنویسید.'
     setErrors(next)
     if (Object.keys(next).length) {
       document.getElementById(`contact-${Object.keys(next)[0]}`)?.focus()
@@ -36,14 +38,14 @@ export default function Contact() {
         <div className="shell py-10 lg:py-14">
           <p className="eyebrow mb-3 flex items-center gap-3">
             <span className="h-px w-8 bg-terracotta/60" />
-            Contact
+            تماس با ما
           </p>
-          <h1 className="display max-w-2xl text-balance text-[38px] sm:text-[48px] lg:text-[54px]">
-            We’d love to hear from you
+          <h1 className="display max-w-2xl text-balance text-[34px] sm:text-[44px] lg:text-[50px]">
+            خوشحال می‌شویم از شما بشنویم
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-brown/80">
-            Questions about a piece, an order or a wholesale enquiry? Our small studio in Lisbon is happy to
-            help.
+            سوالی درباره یک محصول، سفارش یا خرید عمده دارید؟ استودیوی کوچک ما در لیسبون با کمال میل
+            کمک می‌کند.
           </p>
         </div>
       </section>
@@ -52,25 +54,29 @@ export default function Contact() {
         {/* Info */}
         <div className="space-y-6">
           <div className="rounded-card border border-beige/70 bg-ivory p-6">
-            <h2 className="font-display text-[22px] text-charcoal">The studio</h2>
+            <h2 className="font-display text-[21px] font-medium text-charcoal">استودیو</h2>
             <ul className="mt-4 space-y-4 text-[14.5px] text-brown/85">
               <li className="flex items-start gap-3">
-                <MapPin size={17} strokeWidth={1.6} className="mt-0.5 shrink-0 text-terracotta" />
+                <MapPin size={17} strokeWidth={1.6} className="mt-1 shrink-0 text-terracotta" />
                 {brand.address}
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={17} strokeWidth={1.6} className="mt-0.5 shrink-0 text-terracotta" />
-                <a href={`mailto:${brand.email}`} className="underline-offset-2 hover:text-terracotta hover:underline">
+                <Mail size={17} strokeWidth={1.6} className="mt-1 shrink-0 text-terracotta" />
+                <a
+                  href={`mailto:${brand.email}`}
+                  dir="ltr"
+                  className="underline-offset-2 hover:text-terracotta hover:underline"
+                >
                   {brand.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone size={17} strokeWidth={1.6} className="mt-0.5 shrink-0 text-terracotta" />
-                {brand.phone}
+                <Phone size={17} strokeWidth={1.6} className="mt-1 shrink-0 text-terracotta" />
+                <span dir="ltr">{brand.phone}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Clock size={17} strokeWidth={1.6} className="mt-0.5 shrink-0 text-terracotta" />
-                Monday – Friday, 9:00 – 17:00 (WET)
+                <Clock size={17} strokeWidth={1.6} className="mt-1 shrink-0 text-terracotta" />
+                دوشنبه تا جمعه، ۹:۰۰ تا ۱۷:۰۰ (وقت غرب اروپا)
               </li>
             </ul>
           </div>
@@ -78,7 +84,7 @@ export default function Contact() {
           <div className="zoom-frame overflow-hidden rounded-card ring-1 ring-beige/60">
             <img
               src="/images/life-table.jpg"
-              alt="A warm kitchen table set with terracotta textiles and fresh bread"
+              alt="میز آشپزخانه گرم با منسوجات تراکوتایی و نان تازه"
               className="aspect-[4/3] w-full object-cover"
               loading="lazy"
             />
@@ -92,10 +98,12 @@ export default function Contact() {
               <span className="grid h-14 w-14 place-items-center rounded-full bg-terracotta text-ivory">
                 <Check size={24} strokeWidth={2} />
               </span>
-              <h2 className="display mt-6 text-[32px]">Thank you, {form.name.split(' ')[0]}.</h2>
+              <h2 className="display mt-6 text-[28px] sm:text-[32px]">
+                سپاس از شما، {form.name.split(' ')[0]} عزیز.
+              </h2>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-brown/85">
-                Your message has been noted. This demo storefront doesn’t send emails yet — in a live store,
-                our studio would reply within one business day.
+                پیام شما ثبت شد. این فروشگاه نمایشی هنوز ایمیلی ارسال نمی‌کند — در یک فروشگاه واقعی،
+                استودیوی ما ظرف یک روز کاری پاسخ می‌داد.
               </p>
               <Button
                 type="button"
@@ -103,18 +111,20 @@ export default function Contact() {
                 className="mt-7"
                 onClick={() => {
                   setSent(false)
-                  setForm({ name: '', email: '', subject: 'General enquiry', message: '' })
+                  setForm({ name: '', email: '', subject: SUBJECTS[0], message: '' })
                 }}
               >
-                Send another message
+                ارسال پیام دیگر
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
-              <h2 className="font-display text-[24px] text-charcoal">Send a message</h2>
+              <h2 className="font-display text-[22px] font-medium text-charcoal">ارسال پیام</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="contact-name" className="field-label">Name</label>
+                  <label htmlFor="contact-name" className="field-label">
+                    نام
+                  </label>
                   <input
                     id="contact-name"
                     value={form.name}
@@ -122,35 +132,50 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.name)}
                     className={`field ${errors.name ? 'border-rust' : ''}`}
                   />
-                  {errors.name && <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">{errors.name}</p>}
+                  {errors.name && (
+                    <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
                 <div>
-                  <label htmlFor="contact-email" className="field-label">Email</label>
+                  <label htmlFor="contact-email" className="field-label">
+                    نشانی ایمیل
+                  </label>
                   <input
                     id="contact-email"
                     type="email"
+                    dir="ltr"
                     value={form.email}
                     onChange={(e) => setField('email', e.target.value)}
                     aria-invalid={Boolean(errors.email)}
-                    className={`field ${errors.email ? 'border-rust' : ''}`}
+                    className={`field text-right ${errors.email ? 'border-rust' : ''}`}
                   />
-                  {errors.email && <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">{errors.email}</p>}
+                  {errors.email && (
+                    <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="contact-subject" className="field-label">Subject</label>
+                  <label htmlFor="contact-subject" className="field-label">
+                    موضوع
+                  </label>
                   <select
                     id="contact-subject"
                     value={form.subject}
                     onChange={(e) => setField('subject', e.target.value)}
                     className="field cursor-pointer"
                   >
-                    {['General enquiry', 'Order support', 'Shipping & returns', 'Wholesale', 'Press'].map((s) => (
+                    {SUBJECTS.map((s) => (
                       <option key={s}>{s}</option>
                     ))}
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="contact-message" className="field-label">Message</label>
+                  <label htmlFor="contact-message" className="field-label">
+                    پیام
+                  </label>
                   <textarea
                     id="contact-message"
                     rows={5}
@@ -159,11 +184,15 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.message)}
                     className={`field resize-none ${errors.message ? 'border-rust' : ''}`}
                   />
-                  {errors.message && <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">{errors.message}</p>}
+                  {errors.message && (
+                    <p role="alert" className="mt-1.5 text-[12.5px] font-medium text-rust">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
               </div>
               <Button type="submit" size="lg" className="mt-6">
-                Send message
+                ارسال پیام
               </Button>
             </form>
           )}

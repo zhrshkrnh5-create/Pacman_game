@@ -23,9 +23,9 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col bg-cream">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-pill focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory"
       >
-        Skip to content
+        پرش به محتوا
       </a>
       <Header />
       <main id="main" className="flex-1">

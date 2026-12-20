@@ -12,13 +12,13 @@ export default function Bestsellers() {
       <div className="shell">
         <SectionHeading
           id="bestsellers"
-          eyebrow="Bestsellers"
-          title="Our Most Loved Pieces"
-          description="The textures and tones our community reaches for every day — soft, absorbent and quietly beautiful."
+          eyebrow="پرفروش‌ترین‌ها"
+          title="محبوب‌ترین محصولات ما"
+          description="بافت‌ها و رنگ‌هایی که جامعه ما هر روز به آن‌ها دست می‌برد — نرم، جاذب و آرام‌زیبا."
           action={
             <Button as={Link} to="/shop" variant="outline">
-              View All Products
-              <ArrowRight size={14} />
+              مشاهده همه محصولات
+              <ArrowRight size={14} className="rtl:rotate-180" />
             </Button>
           }
         />
