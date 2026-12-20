@@ -30,6 +30,10 @@
     @apply font-display font-normal;
   }
 
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
   img {
     @apply select-none;
   }
